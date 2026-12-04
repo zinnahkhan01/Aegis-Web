@@ -1,20 +1,20 @@
 export const DOWNLOADS_DATA = {
   windows: {
     title: "Windows Desktop Application",
-    version: "v1.0.4",
+    version: "v1.0.5",
     architecture: "x64 (64-bit Native)",
-    size: "443.0 MB",
+    size: "432.9 MB",
     osSupport: "Windows 10 / Windows 11 (Build 19041+)",
-    sha256: "60d0c5157c7161abd7d7cf4cf457afb557e8a4bef0b807631361fcfc3325a5ba",
-    installerUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.4/Supervex-AI-Setup-v1.0.4-x64.exe",
-    portableUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.4/Supervex-AI-Portable-v1.0.4-x64.zip",
-    releaseDate: "October 2026",
+    sha256: "d7353a8e256974345ff278f725b0ed436ff2ecb58661a93a34b7ebbc4130895f",
+    installerUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Supervex-AI-Setup-v1.0.5-x64.exe",
+    portableUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Supervex-AI-Portable-v1.0.5-x64.zip",
+    releaseDate: "December 2026",
     features: [
-      "1-Click Gmail & Firebase Cloud OAuth Login/Signup + Executive Profile",
-      "Personalized '<Name> Sir' Gemini Live duplex voice & chat addressing",
-      "MS Word Complete Ribbon Automation (Home, Insert, Design, Layout, View & Tables)",
-      "Playwright stealth browser automation & native YouTube ad-blocker",
-      "Wireless ADB & WebSocket bridge for Android Companion + Live Download Telemetry"
+      "Advanced OS & Hardware Control: Pure ctypes Volume/Brightness, Wi-Fi, Bluetooth & 10s Yes/No Safety Gate",
+      "Cognitive Total-System Memory & Crash Recovery: Resumes exact session, drafts, UI tab & unfinished tasks after power loss",
+      "Gemini Live First-Connect & Hardware AEC Echo Shield: Instant zero-overlap startup with 600ms acoustic decay gate",
+      "On-Demand Window Pin-on-Top & OSINT Hub Z-Order: Open OSINT Hub cleanly above main UI and pin any app via voice",
+      "MS Word Complete Ribbon Automation, Playwright Stealth Browser & Wireless Android Companion Bridge"
     ]
   },
   android: {
@@ -67,9 +67,21 @@ export const DOWNLOADS_DATA = {
   },
   releaseNotes: [
     {
+      version: "v1.0.5",
+      date: "December 4, 2026",
+      tag: "Latest Stable Release",
+      items: [
+        "Advanced OS & Hardware Control + 10s Yes/No Safety Gate: Thread-safe pure ctypes CoreAudio volume control (resolving COM RPC_E_CHANGED_MODE), WMI + Dxva2 display brightness, Wi-Fi/Bluetooth toggles, and privilege-enabled Lock/Shutdown/Restart/Sleep/Hibernate with a mandatory 2-stage Yes/No permission gate & 10-second countdown.",
+        "Cognitive Total-System Memory & Crash-Resilient Continuity: Write-ahead SQLite turn journal, multi-step workflow persistence, spatial active-app observer, and automatic restoration of exact conversation, active tab, draft input, and interrupted tasks after sudden laptop shutdown.",
+        "Gemini Live First-Connect & Hardware AEC Echo Shield: Connects directly to Gemini Live at startup with single-active-session WebSocket locking, 600ms post-speech acoustic decay cooldown, 1.0s startup warmup gate, and hardware echoCancellation/noiseSuppression/autoGainControl.",
+        "On-Demand Window Pin-on-Top & OSINT Hub Z-Order: Removed forced global alwaysOnTop from the main UI so OSINT Hub and external tools open cleanly on top; added voice/chat commands to pin or unpin any app on demand.",
+        "Resilient Voice TTS & Tool Execution: Automatic Google Translate HTTP MP3 fallback when Edge-TTS returns HTTP 403, isolated Gemini Live tool error handling, and internal thought-chunk filtering."
+      ]
+    },
+    {
       version: "v1.0.4",
       date: "October 30, 2026",
-      tag: "Latest Stable Release",
+      tag: "Previous Release",
       items: [
         "1-Click Gmail & Firebase Real OAuth Login/Signup: Authenticate with real Google OAuth accounts or instant 1-Click Gmail sign-in inside Settings → Account & Profile, complete with verified Google badges.",
         "Editable Executive Profile & Photo Upload: Upload custom profile photos (PNG/JPG/WebP), choose executive presets, edit full professional/academic details (Organization, Skills, Bio, Social Links), and auto-fill Word CVs & letters.",

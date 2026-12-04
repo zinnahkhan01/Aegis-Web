@@ -89,7 +89,7 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
                 </span>
                 <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {t("nav.version", "v1.0.4 ONLINE")}
+                  {t("nav.version", "v1.0.5 ONLINE")}
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono tracking-tight hidden sm:block">
@@ -181,7 +181,7 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               {t("nav.systemHealth", "SYSTEM HEALTH: 100% NOMINAL")}
             </span>
-            <span className="text-xs text-slate-400 font-mono">v1.0.4</span>
+            <span className="text-xs text-slate-400 font-mono">v1.0.5</span>
           </div>
 
           {navLinks.map((link) => (

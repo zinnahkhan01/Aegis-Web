@@ -114,7 +114,7 @@ export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <button
-                  onClick={() => handleDownload("Supervex-AI-Setup-v1.0.4-x64.exe")}
+                  onClick={() => handleDownload("Supervex-AI-Setup-v1.0.5-x64.exe")}
                   className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#00F2FF] via-cyan-400 to-[#00F2FF] hover:to-cyan-300 text-slate-950 font-bold text-sm tracking-wide shadow-glow-cyan hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-slate-950" />
@@ -122,7 +122,7 @@ export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, 
                 </button>
 
                 <button
-                  onClick={() => handleDownload("Supervex-AI-Portable-v1.0.4-x64.zip")}
+                  onClick={() => handleDownload("Supervex-AI-Portable-v1.0.5-x64.zip")}
                   className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-slate-200 text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-slate-400" />
@@ -134,7 +134,7 @@ export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, 
                   className="px-4 py-3 rounded-xl bg-[#00F2FF]/10 hover:bg-[#00F2FF]/20 border border-[#00F2FF]/30 text-[#00F2FF] text-xs font-mono font-bold transition-colors flex items-center gap-1.5 cursor-pointer ml-auto"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#00F2FF]" />
-                  <span>{t("downloads.btn_release_notes", "v1.0.4 Release Notes")}</span>
+                  <span>{t("downloads.btn_release_notes", "v1.0.5 Release Notes")}</span>
                 </button>
               </div>
 

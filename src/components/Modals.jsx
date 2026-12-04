@@ -413,7 +413,7 @@ export function Modals({
                   Terms of Service & Licensing
                 </h3>
                 <span className="text-xs font-mono text-slate-400">
-                  Supervex AI Sovereign Desktop Client • v1.0.4 Official
+                  Supervex AI Sovereign Desktop Client • v1.0.5 Official
                 </span>
               </div>
             </div>
