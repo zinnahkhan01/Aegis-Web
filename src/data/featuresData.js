@@ -10,10 +10,10 @@ export const FEATURES_DATA = [
     shortDesc: "Natural, human-like voice conversation powered by Gemini Live with continuous Voice Activity Detection (VAD).",
     description: "Experience lightning-fast full-duplex spoken conversations with conversational interruptions, zero wake-word fatigue, and seamless CEO Agent delegation for multi-step reasoning, planning, and live coding.",
     highlights: [
-      "Sub-120ms Voice Activity Detection (VAD) audio stream",
-      "Seamless natural interruption handling (no robotic waiting)",
-      "Cognitive CEO Agent orchestration across all sub-agents",
-      "Dynamic prompt synthesis and real-time context streaming"
+      "Gemini Live First-Connect priority with single-session WebSocket lock",
+      "Hardware Echo Cancellation (AEC), Noise Suppression & 600ms acoustic decay gate",
+      "Sub-120ms Voice Activity Detection (VAD) & seamless natural interruption",
+      "Automatic Google HTTP MP3 TTS fallback when Edge-TTS hits network limits"
     ],
     sampleCommand: "Supervex, let's design an automated backup plan for my project folder.",
     toolSnippet: `// Gemini Live Duplex Stream
@@ -135,9 +135,9 @@ await whatsapp.sendMessage({
     description: "Full control over your operating system environment. Supervex launches native applications, handles window states, runs automated PowerShell/Bash developer workflows, and manages background processes safely.",
     highlights: [
       "Universal launcher for native desktop programs and utilities",
+      "Pure ctypes CoreAudio volume & WMI + Dxva2 display brightness control",
       "Script runner with output capturing and error recovery",
-      "System audio, volume, brightness, and display settings control",
-      "Granular permission gates for elevated shell scripts"
+      "Granular 10s Yes/No confirmation gates for risky OS power commands"
     ],
     sampleCommand: "Open VS Code in my project directory and run the dev server in PowerShell.",
     toolSnippet: `// Native OS Application Dispatcher
@@ -221,5 +221,143 @@ await taskManager.createTask({
   voiceNotification: true,
   actionHooks: ["notify_desktop", "speak_gemini_live"]
 });`
+  },
+  {
+    id: "cognitive-memory",
+    number: "10",
+    agentCode: "BRAIN::COGNITIVE_MEMORY",
+    title: "Cognitive Total-System Memory & Crash Recovery",
+    category: "core",
+    badge: "4-Tier WAL Brain",
+    accent: "cyan",
+    shortDesc: "4-tier write-ahead cognitive memory that remembers every open app, workflow step, and chat across restarts or power loss.",
+    description: "Supervex never loses your train of thought. Built with Sensory/Spatial window tracking, Episodic multi-step workflow journaling, Semantic fact consolidation, and a Write-Ahead Turn Journal — resuming your exact session, draft text, and unfinished tasks automatically.",
+    highlights: [
+      "Automatic detection & seamless resume after unexpected laptop shutdown",
+      "Tracks exact active window, MS Word document, and Supervex UI tab",
+      "Silently pre-loads into Gemini Live brain — answers when asked 'where did I stop?'",
+      "Contradiction-resolving semantic memory store & one-command forget"
+    ],
+    sampleCommand: "ল্যাপটপ বন্ধ হওয়ার আগে আমি কোথায় ছিলাম এবং কোন কাজটি বাকি ছিল?",
+    toolSnippet: `// 4-Tier Crash-Resilient Cognitive Continuity
+const resumeState = await continuityManager.bootstrapResume(sessionId);
+if (resumeState.wasUnexpectedShutdown) {
+  await workflowEngine.resumeEpisode(resumeState.interruptedEpisodeId);
+}`
+  },
+  {
+    id: "hardware-safety-gate",
+    number: "11",
+    agentCode: "SYS::HARDWARE_GUARD",
+    title: "Advanced OS & Hardware Control + 10s Safety Gate",
+    category: "desktop",
+    badge: "2-Stage Yes/No Gate",
+    accent: "violet",
+    shortDesc: "Real Windows volume, brightness, Wi-Fi/Bluetooth & power control protected by a 2-stage 10-second Yes/No safety confirmation.",
+    description: "True OS-level hardware actuation engineered in pure ctypes CoreAudio (thread-safe across STA/MTA COM), WMI + Dxva2 display brightness, and SeShutdownPrivilege power control. Risky power actions require explicit voice or chat Yes/No approval before triggering a 10s cancellable timer.",
+    highlights: [
+      "Thread-safe Win32 CoreAudio volume control & Dxva2/WMI brightness",
+      "Voice & chat control for Wi-Fi, Bluetooth, Lock, Shutdown, Restart, Sleep & Hibernate",
+      "Mandatory 2-stage Yes/No confirmation gate + 10-second safety countdown",
+      "Automatic pre-power cognitive memory flush before Shutdown/Restart"
+    ],
+    sampleCommand: "ল্যাপটপ শাটডাউন করো -> (১০ সেকেন্ড ওয়েট ও অনুমতি) -> হ্যাঁ, নিশ্চিত করো।",
+    toolSnippet: `// RiskyActionGate 2-Stage Confirmation
+const gate = await riskyActionGate.requestApproval({
+  action: "shutdown_laptop",
+  timeoutSeconds: 10,
+  onConfirmed: () => powerController.shutdownLaptop(10)
+});`
+  },
+  {
+    id: "osint-hub",
+    number: "12",
+    agentCode: "INTEL::OSINT_HUB",
+    title: "OSINT Hub & Intelligence Suite",
+    category: "intelligence",
+    badge: "Photo & Identity OSINT",
+    accent: "emerald",
+    shortDesc: "Integrated cyber intelligence workspace for Photo GEOINT, identity & username footprinting, domain/IP & public profile recon.",
+    description: "Launch a dedicated cyber intelligence console that opens cleanly above the main Supervex UI. Perform multi-source username & email reconnaissance, visual Photo OSINT & GEOINT hypothesis ranking, EXIF forensic inspection, and structured dossier exports.",
+    highlights: [
+      "Multi-platform username, email, phone, and public profile enumeration",
+      "AI-powered Photo OSINT & visual geolocation (GEOINT) workbench",
+      "EXIF metadata forensics & automated next-step OSINT query links",
+      "Clean Z-order popup management opening right above the main window"
+    ],
+    sampleCommand: "Open OSINT Hub and analyze uploaded photo for geolocation and public footprints.",
+    toolSnippet: `// OSINT Hub & Photo GEOINT Dispatch
+const intelReport = await osintAgent.investigate({
+  targetType: "photo_geoint",
+  runVisualHypotheses: true,
+  extractExifForensics: true
+});`
+  },
+  {
+    id: "ms-word-suite",
+    number: "13",
+    agentCode: "OFFICE::WORD_SUITE",
+    title: "MS Word Complete Ribbon & Table Engine",
+    category: "desktop",
+    badge: "Full Ribbon Automation",
+    accent: "cyan",
+    shortDesc: "Complete voice & text automation across MS Word's Home, Insert, Design, Layout, References, and View tabs plus table cell editing.",
+    description: "Turn spoken Bengali or English instructions into formatted Word documents. Automate cover pages, shapes, hyperlinks, page borders, multi-column layouts, themes, CV auto-fill from your Executive Profile, password encryption, and deep table cell Find & Replace.",
+    highlights: [
+      "Full Ribbon control: Cover Pages, Themes, Borders, Columns, Drop Caps & View modes",
+      "Precision Table Engine: edit 1st row, specific columns, or every cell via voice",
+      "STA COM Worker Thread ensuring crash-free live Microsoft Word automation",
+      "Auto-generate professional CVs & formal letters using your Executive Profile"
+    ],
+    sampleCommand: "ওয়ার্ডে একটা প্রফেশনাল ৩ কলামের টেবিল তৈরি করে প্রথম সারিতে হেডার লেখো।",
+    toolSnippet: `// Live MS Word STA COM Worker Automation
+await wordAgent.execute({
+  action: "format_table_and_ribbon",
+  theme: "Executive Slate",
+  protectWithPassword: true
+});`
+  },
+  {
+    id: "gmail-executive-profile",
+    number: "14",
+    agentCode: "AUTH::EXECUTIVE_ID",
+    title: "1-Click Gmail OAuth & Executive Profile",
+    category: "core",
+    badge: "Personalized '<Name> Sir'",
+    accent: "violet",
+    shortDesc: "Instant 1-Click Gmail & Firebase sign-in with customizable Executive Profile photo, bio, skills & personalized '<Name> Sir' addressing.",
+    description: "Personalize Supervex AI to match your executive identity. Authenticate with Firebase / 1-Click Gmail OAuth inside Settings → Account & Profile, upload your photo, store organization & academic details, and have Gemini Live address you naturally as '<Name> Sir'.",
+    highlights: [
+      "1-Click Gmail & Firebase Cloud OAuth login/signup with verified badge",
+      "Dynamic '<Name> Sir' voice & chat addressing in Bengali and English",
+      "Custom profile photo upload (PNG/JPG/WebP) + executive presets",
+      "Zero-effort auto-fill into Word CVs, formal letters, and cover templates"
+    ],
+    sampleCommand: "আমার প্রোফাইল আপডেট করে নাম Zinnah Khan সেট করো এবং আমাকে Sir বলে ডাকো।",
+    toolSnippet: `// Executive Identity & Voice Personalization
+const profile = await authManager.signInWithGmailOAuth();
+geminiLive.setAddressingTitle(profile.addressTitle); // "Zinnah Sir"`
+  },
+  {
+    id: "window-zorder",
+    number: "15",
+    agentCode: "WIN::ZORDER_CTRL",
+    title: "On-Demand Window Pin-on-Top Manager",
+    category: "desktop",
+    badge: "Smart Z-Order",
+    accent: "emerald",
+    shortDesc: "Zero forced global always-on-top; tell Supervex via voice or chat to pin or unpin any specific app window on top whenever you need.",
+    description: "No more fighting windows that block your screen. Supervex keeps its main UI unobstructed so OSINT Hub, browsers, and editors appear naturally in front — while giving you instant voice control to force or unpin Notepad, Chrome, Word, or any window on top.",
+    highlights: [
+      "Main UI always-on-top disabled by default so child hubs open naturally on top",
+      "Voice commands like 'Notepad কে টপে ফোর্স করো' or 'Pin Chrome on top'",
+      "Instant unpin single window or 'unpin all' via Win32 SetWindowPos",
+      "Real-time spatial tracking remembers your pinned windows across turns"
+    ],
+    sampleCommand: "Notepad কে টপে ফোর্স করে রাখো, আর কাজ শেষে সব অ্যাপ টপ থেকে সরিয়ে দাও।",
+    toolSnippet: `// On-Demand Win32 Topmost Window Control
+await focusManager.setWindowTopmost("notepad", { pinned: true });
+// Later: unpin everything cleanly
+await focusManager.unpinAllWindows();`
   }
 ];

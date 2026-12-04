@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Shield, Download, Menu, X, ChevronRight, FileText } from "lucide-react";
+import { Shield, Download, Menu, X, ChevronRight, FileText, Smartphone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = "home" }) {
+export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHome, activePage = "home" }) {
   const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,11 +17,11 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
   }, []);
 
   const navLinks = [
-    { label: "MS Office", href: "#ms-office", isSpecial: true },
+    { label: "MS Office", href: "#ms-office", isSpecial: true, pageKey: "ms-office" },
+    { label: t("nav.clientApp", "Client App"), href: "#client-app", isSpecial: true, pageKey: "client-app" },
     { label: t("nav.features", "Features"), href: "#features" },
     { label: t("nav.comingSoon", "Coming Soon"), href: "#coming-soon" },
     { label: t("nav.architecture", "Architecture"), href: "#architecture" },
-    { label: t("nav.mobileApp", "Mobile App"), href: "#mobile-app" },
     { label: t("nav.simulator", "Simulator"), href: "#simulator" },
     { label: t("nav.downloads", "Download Hub"), href: "#downloads" },
     { label: t("nav.security", "Security"), href: "#security" },
@@ -36,6 +36,14 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
         onOpenMsOffice();
       } else {
         window.location.hash = "#ms-office";
+      }
+      return;
+    }
+    if (href === "#client-app") {
+      if (onOpenClientApp) {
+        onOpenClientApp();
+      } else {
+        window.location.hash = "#client-app";
       }
       return;
     }
@@ -106,7 +114,7 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
-                  link.isSpecial && activePage === "ms-office"
+                  link.isSpecial && activePage === link.pageKey
                     ? "bg-[#00F2FF]/20 text-[#00F2FF] font-bold border border-[#00F2FF]/40 shadow-glow-cyan/30"
                     : "text-slate-300 hover:text-white hover:bg-white/5"
                 }`}
@@ -132,6 +140,22 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onGoHome, activePage = 
             >
               <FileText className="w-3.5 h-3.5 text-[#00F2FF]" />
               <span>MS Office গাইড</span>
+            </button>
+
+            {/* Client App Direct Nav Button */}
+            <button
+              onClick={() => {
+                if (onOpenClientApp) onOpenClientApp();
+                else window.location.hash = "#client-app";
+              }}
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-medium transition-all cursor-pointer ${
+                activePage === "client-app"
+                  ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
+                  : "bg-white/5 hover:bg-white/10 border-emerald-500/30 text-emerald-300 hover:text-white"
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{t("nav.clientApp", "Client App")}</span>
             </button>
 
             {/* 23-Language Selector Dropdown */}

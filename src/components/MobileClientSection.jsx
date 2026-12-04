@@ -22,7 +22,7 @@ import {
   Fingerprint
 } from "lucide-react";
 
-export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode }) {
+export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode, onOpenClientApp }) {
   const { t } = useLanguage();
   const [copiedSha, setCopiedSha] = useState(false);
   const [activeScreenTab, setActiveScreenTab] = useState("overview"); // "overview" | "whatsapp" | "gestures" | "unlock"
@@ -38,6 +38,14 @@ export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode }) {
   };
 
   const handleDirectApkDownload = (filename = "Supervex-Companion-v1.0.4.apk") => {
+    const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+    if (!isLocal) {
+      const targetUrl = filename === "Aegis-Client.apk"
+        ? (DOWNLOADS_DATA.android.githubAegisClientUrl || DOWNLOADS_DATA.android.githubApkUrl)
+        : DOWNLOADS_DATA.android.githubApkUrl;
+      window.location.href = targetUrl;
+      return;
+    }
     const link = document.createElement("a");
     link.href = `/downloads/${filename}`;
     link.download = filename;
@@ -268,9 +276,7 @@ export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode }) {
                   <div className="w-36 h-36 p-2 bg-white rounded-xl shadow-glow-emerald flex items-center justify-center">
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
-                        typeof window !== "undefined"
-                          ? `${window.location.origin}/downloads/Supervex-Companion-v1.0.4.apk`
-                          : "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.4/Supervex-Companion-v1.0.4.apk"
+                        DOWNLOADS_DATA.android.githubApkUrl
                       )}`}
                       alt="Scan to Download Aegis Client APK"
                       className="w-full h-full object-contain"
@@ -307,7 +313,7 @@ export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode }) {
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-4 pt-1">
                     <button
                       onClick={onOpenAdbGuide}
                       className="text-xs font-mono text-cyan-300 hover:text-cyan-200 transition-colors flex items-center gap-1 cursor-pointer underline underline-offset-4"
@@ -315,6 +321,16 @@ export function MobileClientSection({ onOpenAdbGuide, onOpenQrCode }) {
                       <Terminal className="w-3.5 h-3.5" />
                       <span>View 3-Step Wireless ADB Guide →</span>
                     </button>
+
+                    {onOpenClientApp && (
+                      <button
+                        onClick={onOpenClientApp}
+                        className="text-xs font-mono font-bold text-emerald-300 hover:text-emerald-200 transition-colors flex items-center gap-1 cursor-pointer underline underline-offset-4"
+                      >
+                        <Smartphone className="w-3.5 h-3.5" />
+                        <span>Full Client App Page &amp; Setup Guide →</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

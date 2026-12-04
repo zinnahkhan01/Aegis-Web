@@ -8,7 +8,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 
-export function Footer({ onOpenPrivacy, onOpenTerms }) {
+export function Footer({ onOpenPrivacy, onOpenTerms, onOpenClientApp }) {
   const { t } = useLanguage();
 
   const scrollTo = (id) => {
@@ -135,7 +135,17 @@ export function Footer({ onOpenPrivacy, onOpenTerms }) {
             <ul className="space-y-2 text-xs text-slate-400">
               <li><button onClick={() => scrollTo("#downloads")} className="hover:text-[#00F2FF] transition-colors cursor-pointer">{t("downloads.btnDownloadExe", "Windows Installer (.exe)")}</button></li>
               <li><button onClick={() => scrollTo("#downloads")} className="hover:text-[#00F2FF] transition-colors cursor-pointer">{t("downloads.btnDownloadZip", "Windows Portable (.zip)")}</button></li>
-              <li><button onClick={() => scrollTo("#downloads")} className="hover:text-emerald-400 transition-colors cursor-pointer">{t("downloads.btnDownloadApk", "Android Companion APK")}</button></li>
+              <li>
+                <button
+                  onClick={() => {
+                    if (onOpenClientApp) onOpenClientApp();
+                    else scrollTo("#downloads");
+                  }}
+                  className="hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  {t("downloads.btnDownloadApk", "Android Client App (APK)")}
+                </button>
+              </li>
               <li><button onClick={() => scrollTo("#downloads")} className="hover:text-violet-400 transition-colors cursor-pointer">iOS TestFlight</button></li>
               <li><button onClick={() => scrollTo("#downloads")} className="hover:text-slate-200 transition-colors cursor-pointer">{t("downloads.verifiedSafe", "Verified Safe Binaries")}</button></li>
             </ul>

@@ -14,15 +14,20 @@ import { Footer } from "./components/Footer";
 import { Modals } from "./components/Modals";
 import { GeoLanguageToast } from "./components/GeoLanguageToast";
 import { MsOfficePage } from "./components/MsOfficePage";
-import { FileText, ArrowRight, Sparkles } from "lucide-react";
+import { ClientAppPage } from "./components/ClientAppPage";
+import { FileText, ArrowRight, Sparkles, Smartphone } from "lucide-react";
 
 export function AppContent() {
   const [activeModal, setActiveModal] = useState(null);
   const [currentPage, setCurrentPage] = useState(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
-      if (hash === "#ms-office" || window.location.pathname.includes("ms-office")) {
+      const path = window.location.pathname;
+      if (hash === "#ms-office" || path.includes("ms-office")) {
         return "ms-office";
+      }
+      if (hash === "#client-app" || path.includes("client-app")) {
+        return "client-app";
       }
     }
     return "home";
@@ -32,6 +37,9 @@ export function AppContent() {
     const handleHashChange = () => {
       if (window.location.hash === "#ms-office") {
         setCurrentPage("ms-office");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (window.location.hash === "#client-app") {
+        setCurrentPage("client-app");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (window.location.hash === "" || window.location.hash === "#") {
         setCurrentPage("home");
@@ -45,6 +53,8 @@ export function AppContent() {
     setCurrentPage(page);
     if (page === "ms-office") {
       window.location.hash = "#ms-office";
+    } else if (page === "client-app") {
+      window.location.hash = "#client-app";
     } else {
       window.location.hash = "";
     }
@@ -70,6 +80,7 @@ export function AppContent() {
       <Navbar 
         onOpenDownload={handleOpenDownload} 
         onOpenMsOffice={() => navigateTo("ms-office")}
+        onOpenClientApp={() => navigateTo("client-app")}
         onGoHome={() => navigateTo("home")}
         activePage={currentPage}
       />
@@ -80,54 +91,90 @@ export function AppContent() {
           onBack={() => navigateTo("home")}
           onOpenDownload={handleOpenDownload}
         />
+      ) : currentPage === "client-app" ? (
+        <ClientAppPage
+          onBack={() => navigateTo("home")}
+          onOpenAdbGuide={() => setActiveModal("adbGuide")}
+          onOpenDownload={handleOpenDownload}
+        />
       ) : (
         /* Main Home Page Flow */
         <main>
           {/* Hero with 3D Command Center Visual */}
           <Hero
             onOpenDownload={handleOpenDownload}
+            onOpenClientApp={() => navigateTo("client-app")}
             onOpenReleaseNotes={() => setActiveModal("releaseNotes")}
             onOpenAdbGuide={() => setActiveModal("adbGuide")}
             onOpenWaitlist={() => setActiveModal("waitlist")}
           />
 
-          {/* MS Office AI Suite Callout Banner */}
+          {/* Quick Suite Callout Banners: MS Office AI Suite + Android Client App */}
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-            <div 
-              onClick={() => navigateTo("ms-office")}
-              className="relative p-5 sm:p-7 rounded-2xl bg-gradient-to-r from-[#2B579A]/25 via-[#00F2FF]/10 to-[#7C3AED]/20 border border-[#00F2FF]/30 hover:border-[#00F2FF] shadow-glow-cyan/20 hover:shadow-glow-cyan/40 transition-all duration-300 cursor-pointer group flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B579A] to-[#1e3a8a] border border-[#00F2FF]/40 shadow-glow-cyan/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <FileText className="w-6 h-6 sm:w-7 sm:h-7 text-[#00F2FF]" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      NEW LIVE FEATURE
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
-                      Microsoft Office AI Suite
-                    </span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div 
+                onClick={() => navigateTo("ms-office")}
+                className="relative p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#2B579A]/25 via-[#00F2FF]/10 to-[#7C3AED]/20 border border-[#00F2FF]/30 hover:border-[#00F2FF] shadow-glow-cyan/20 hover:shadow-glow-cyan/40 transition-all duration-300 cursor-pointer group flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2B579A] to-[#1e3a8a] border border-[#00F2FF]/40 shadow-glow-cyan/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <FileText className="w-6 h-6 text-[#00F2FF]" />
                   </div>
-                  <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-[#00F2FF] transition-colors">
-                    মাইক্রোসফট অফিস (Word) সম্পূর্ণ ভয়েস ও টেক্সট অটোমেশন লাইভ!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300">
-                    পাসওয়ার্ড দিয়ে ফাইল লক, টেবিলের নির্দিষ্ট কলামে লেখা, প্রফেশনাল সিভি তৈরি ও মেটাডেটা ক্লিনের সম্পূর্ণ ধাপভিত্তিক গাইড।
-                  </p>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono font-bold flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        LIVE FEATURE
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400">Microsoft Office AI Suite</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#00F2FF] transition-colors">
+                      মাইক্রোসফট অফিস (Word) সম্পূর্ণ ভয়েস অটোমেশন
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-1">
+                      পাসওয়ার্ড দিয়ে ফাইল লক, টেবিলের নির্দিষ্ট কলামে লেখা, প্রফেশনাল সিভি তৈরি ও রিবন অটোমেশনের গাইড।
+                    </p>
+                  </div>
+                </div>
+                <div className="inline-flex items-center self-start gap-2 text-xs font-mono font-bold px-4 py-2 rounded-xl bg-[#00F2FF] text-[#050811] group-hover:translate-x-1 transition-all">
+                  <span>গাইড ও উদাহরণ দেখুন</span>
+                  <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-mono font-bold px-4 py-2.5 rounded-xl bg-[#00F2FF] text-[#050811] shadow-glow-cyan/50 group-hover:translate-x-1 transition-all shrink-0">
-                <span>গাইড ও ব্যবহারের উদাহরণ দেখুন</span>
-                <ArrowRight className="w-4 h-4" />
+              <div
+                onClick={() => navigateTo("client-app")}
+                className="relative p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-teal-900/20 to-[#00F2FF]/10 border border-emerald-500/35 hover:border-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.12)] hover:shadow-[0_0_35px_rgba(16,185,129,0.28)] transition-all duration-300 cursor-pointer group flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-900 border border-emerald-400/50 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Smartphone className="w-6 h-6 text-emerald-200" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        ANDROID APK v1.0.4
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400">Aegis / Supervex Client App</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                      মোবাইল ক্লায়েন্ট অ্যাপ — ওয়্যারলেস ফোন ও পিসি কন্ট্রোল
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-1">
+                      কোনো Root ছাড়াই Wireless ADB ও WebSocket দিয়ে পিসি থেকে ফোন আনলক, WhatsApp/SMS ও টাচ নিয়ন্ত্রণ।
+                    </p>
+                  </div>
+                </div>
+                <div className="inline-flex items-center self-start gap-2 text-xs font-mono font-bold px-4 py-2 rounded-xl bg-emerald-400 text-[#050811] group-hover:translate-x-1 transition-all">
+                  <span>ক্লায়েন্ট অ্যাপ পেজ ও ডাউনলোড লিংক</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
               </div>
             </div>
           </section>
 
-          {/* 9 Feature Showcase Bento Grid */}
+          {/* 15 Feature Showcase Bento Grid */}
           <FeatureGrid />
 
           {/* Autonomous Creator Suite & Enterprise Roadmap */}
@@ -142,6 +189,7 @@ export function AppContent() {
           <MobileClientSection
             onOpenAdbGuide={() => setActiveModal("adbGuide")}
             onOpenQrCode={() => setActiveModal("qrCode")}
+            onOpenClientApp={() => navigateTo("client-app")}
           />
 
           {/* Interactive Try-A-Command Simulator */}
@@ -153,6 +201,7 @@ export function AppContent() {
             onOpenQrCode={() => setActiveModal("qrCode")}
             onOpenAdbGuide={() => setActiveModal("adbGuide")}
             onOpenWaitlist={() => setActiveModal("waitlist")}
+            onOpenClientApp={() => navigateTo("client-app")}
           />
 
           {/* Security & Privacy Guarantees */}
@@ -167,6 +216,7 @@ export function AppContent() {
       <Footer 
         onOpenPrivacy={() => setActiveModal("privacy")}
         onOpenTerms={() => setActiveModal("terms")}
+        onOpenClientApp={() => navigateTo("client-app")}
       />
 
       {/* Interactive Modal Overlays */}

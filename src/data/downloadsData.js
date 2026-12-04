@@ -25,8 +25,9 @@ export const DOWNLOADS_DATA = {
     sha256: "0f1ca21f3052c3c703728a74bdb7da4c4d8dfd7bed833291a6860bd2da9f7af3",
     osSupport: "Android 10.0+ (API Level 29+)",
     apkUrl: "/downloads/Supervex-Companion-v1.0.4.apk",
-    githubApkUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.4/Supervex-Companion-v1.0.4.apk",
-    releaseDate: "October 2026",
+    githubApkUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Supervex-Companion-v1.0.4.apk",
+    githubAegisClientUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Aegis-Client.apk",
+    releaseDate: "December 2026",
     features: [
       "Direct WebSocket & Cloudflare Tunnel remote control",
       "Accessibility Service for UI tap, swipe & scroll gestures",

@@ -17,7 +17,7 @@ import {
   Sparkles
 } from "lucide-react";
 
-export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, onOpenWaitlist }) {
+export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, onOpenWaitlist, onOpenClientApp }) {
   const { t } = useLanguage();
   const [copiedHash, setCopiedHash] = useState(false);
   const [activeReqTab, setActiveReqTab] = useState("recommended");
@@ -34,12 +34,16 @@ export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, 
     const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
     if (isApk) {
-      const link = document.createElement("a");
-      link.href = DOWNLOADS_DATA.android.apkUrl || `/downloads/${filename}`;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      if (isLocal) {
+        const link = document.createElement("a");
+        link.href = DOWNLOADS_DATA.android.apkUrl || `/downloads/${filename}`;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        return;
+      }
+      window.location.href = DOWNLOADS_DATA.android.githubApkUrl || DOWNLOADS_DATA.android.apkUrl;
       return;
     }
 
@@ -242,6 +246,16 @@ export function DownloadHub({ onOpenReleaseNotes, onOpenQrCode, onOpenAdbGuide, 
                 <span>{t("downloads.btn_adb_guide", "View Wireless ADB Setup Guide")}</span>
                 <ChevronRight className="w-3 h-3" />
               </button>
+
+              {onOpenClientApp && (
+                <button
+                  onClick={onOpenClientApp}
+                  className="w-full text-center text-xs font-mono font-bold text-emerald-300 hover:text-emerald-200 py-1 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                >
+                  <span>Open Dedicated Client App Page</span>
+                  <ChevronRight className="w-3 h-3" />
+                </button>
+              )}
             </div>
 
           </div>

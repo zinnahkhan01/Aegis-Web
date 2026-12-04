@@ -8,7 +8,7 @@ import {
   ChevronRight
 } from "lucide-react";
 
-export function Hero({ onOpenDownload, onOpenReleaseNotes, onOpenAdbGuide, onOpenWaitlist }) {
+export function Hero({ onOpenDownload, onOpenClientApp, onOpenReleaseNotes, onOpenAdbGuide, onOpenWaitlist }) {
   const { t } = useLanguage();
 
   const scrollToSection = (id) => {
@@ -94,10 +94,14 @@ export function Hero({ onOpenDownload, onOpenReleaseNotes, onOpenAdbGuide, onOpe
               </div>
             </a>
 
-            {/* Android Companion (.apk) */}
+            {/* Android Companion (.apk) -> Dedicated Client App Page */}
             <a
-              href="#downloads"
-              onClick={(e) => { e.preventDefault(); scrollToSection("#downloads"); }}
+              href="#client-app"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenClientApp) onOpenClientApp();
+                else scrollToSection("#mobile-app");
+              }}
               className="px-5 py-3.5 rounded-xl bg-[#0a0f1d]/80 hover:bg-[#0f172a] border border-white/10 hover:border-[#10B981]/50 text-slate-200 hover:text-white text-sm font-semibold transition-all duration-200 flex items-center gap-2.5 backdrop-blur-md hover:shadow-[0_0_20px_rgba(16,185,129,0.25)]"
             >
               <Smartphone className="w-4 h-4 text-emerald-400" />

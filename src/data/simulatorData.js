@@ -13,7 +13,7 @@ export const SIMULATOR_COMMANDS = [
       { step: 1, title: "Voice & Intent Analysis", detail: "VAD captured voice command. CEO Agent recognized intent: OS_APP_LAUNCH & TEXT_INPUT.", status: "done" },
       { step: 2, title: "CEO Agent Delegation", detail: "Routing execution payload to DesktopAgent (native process manager).", status: "done" },
       { step: 3, title: "Process Spawn & Hook", detail: "Spawned process 'notepad.exe' (PID: 14280) with window title 'Untitled - Notepad'.", status: "done" },
-      { step: 4, title: "Keystroke Injection", detail: "Injected text: '# Project Supervex Architecture Notes\\n- CEO Agent v1.0.4 Beta\\n- Playwright Stealth Active'.", status: "done" },
+      { step: 4, title: "Keystroke Injection", detail: "Injected text: '# Project Supervex Architecture Notes\\n- CEO Agent v1.0.5 Official\\n- Playwright Stealth Active'.", status: "done" },
       { step: 5, title: "Completion Telemetry", detail: "Window state: FOCUSED. Memory overhead: 14.2 MB. Dispatched spoken confirmation.", status: "done" }
     ],
     logs: [
@@ -144,6 +144,75 @@ export const SIMULATOR_COMMANDS = [
         unlockRequired: true,
         contactName: "Rahul",
         message: "Hey Rahul, sending this hands-free from Supervex AI!"
+      }
+    }
+  },
+  {
+    id: "os-safety-shutdown",
+    chip: "Shutdown laptop (10s Yes/No safety gate)",
+    description: "Protect risky OS power commands with a 2-stage Yes/No confirmation gate, pre-power cognitive memory flush, and 10-second cancellable timer.",
+    category: "Hardware Safety Gate",
+    targetAgent: "CEO Agent -> RiskyActionGate",
+    statusBadge: "SAFETY_GATE_10S",
+    accent: "violet",
+    duration: "10.0s",
+    voiceResponse: "Sir, আপনি কি আসলেই ল্যাপটপ Shutdown করতে চান? হ্যাঁ বা না বলুন — আমি ১০ সেকেন্ড অপেক্ষা করছি।",
+    steps: [
+      { step: 1, title: "Risky Intent Classified", detail: "DesktopClassifier & IntentEngine matched critical action: 'shutdown_laptop'.", status: "done" },
+      { step: 2, title: "2-Stage Safety Gate Armed", detail: "RiskyActionGate paused immediate execution and requested explicit Yes/No approval.", status: "done" },
+      { step: 3, title: "User Approval Verified", detail: "Captured spoken confirmation ('হ্যাঁ, শাটডাউন করো') within the 10-second window.", status: "done" },
+      { step: 4, title: "Pre-Power Memory Flush", detail: "ContinuityManager saved active session, UI tab, and WAL checkpoints to SQLite.", status: "done" },
+      { step: 5, title: "Power Transition Armed", detail: "Granted SeShutdownPrivilege and scheduled 'shutdown.exe /s /t 10' (cancellable).", status: "done" }
+    ],
+    logs: [
+      "[00:00.09] [AUDIO_IN] Stream captured: 'ল্যাপটপ শাটডাউন করো'",
+      "[00:00.21] [POLICY_GATE] Action classified as RISKY_POWER_EVENT (shutdown_laptop)",
+      "[00:00.28] [SAFETY_GATE] Holding execution for explicit Yes/No (TTL: 10s)",
+      "[00:02.40] [AUDIO_IN] Confirmation captured: 'হ্যাঁ, নিশ্চিত করো'",
+      "[00:02.52] [COGNITIVE_WAL] Flushed conversation + open window state + active tab",
+      "[00:02.64] [WIN32_POWER] SeShutdownPrivilege enabled -> shutdown.exe /s /t 10 [OK]"
+    ],
+    toolCall: {
+      agent: "WindowsPowerController",
+      method: "shutdown_laptop_with_gate",
+      params: {
+        action: "shutdown_laptop",
+        requireYesNoConfirmation: true,
+        graceSeconds: 10,
+        flushMemoryBeforePower: true
+      }
+    }
+  },
+  {
+    id: "cognitive-memory-resume",
+    chip: "Where did I stop before laptop restarted?",
+    description: "Query the 4-tier Cognitive Memory & Write-Ahead Journal to recall exact apps, workflow steps, and chat context silently loaded in Gemini Live.",
+    category: "Cognitive Memory",
+    targetAgent: "Gemini Live -> CognitiveConsolidator",
+    statusBadge: "TOTAL_SYSTEM_RECALL",
+    accent: "cyan",
+    duration: "0.4s",
+    voiceResponse: "Sir, রিস্টার্টের আগে আপনি VS Code ও Chrome-এ 'v1.0.5 Release Build' নিয়ে কাজ করছিলেন — ১ম ও ২য় ধাপ সম্পন্ন হয়েছিল, বাকি ছিল চূড়ান্ত আপলোড।",
+    steps: [
+      { step: 1, title: "Silent Memory Boot Load", detail: "System instruction pre-loaded 4-tier cognitive summary silently on Gemini Live connect.", status: "done" },
+      { step: 2, title: "Sensory Window Recall", detail: "SystemEpisodicObserver retrieved last active desktop window & Supervex UI tab.", status: "done" },
+      { step: 3, title: "Episodic Step Lookup", detail: "CognitiveMemoryStore matched multi-step episode status (Steps 1–2 done, Step 3 pending).", status: "done" },
+      { step: 4, title: "Conversational Synthesis", detail: "Returned exact concise recall in natural Bengali without noisy technical dumps.", status: "done" }
+    ],
+    logs: [
+      "[00:00.06] [AUDIO_IN] Stream captured: 'আমি আগে কোথায় ছিলাম?'",
+      "[00:00.14] [LIVE_BRAIN] Tool call: get_system_memory_status(session_id='active')",
+      "[00:00.22] [SQLITE_WAL] Read sensory_snapshots + cognitive_episodes + turn_wal_journal",
+      "[00:00.34] [CONSOLIDATOR] Reconstructed exact timeline & pending steps",
+      "[00:00.39] [VOICE_OUT] Spoken recall streamed via Gemini Live native audio"
+    ],
+    toolCall: {
+      agent: "CognitiveConsolidator",
+      method: "build_detailed_system_recall",
+      params: {
+        tiers: ["sensory", "episodic", "semantic", "wal_journal"],
+        filterInternalDevTools: true,
+        silentBootMode: true
       }
     }
   }

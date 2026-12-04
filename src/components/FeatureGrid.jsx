@@ -16,7 +16,13 @@ import {
   CheckCircle2, 
   Sparkles,
   Command,
-  Layers
+  Layers,
+  Brain,
+  ShieldAlert,
+  Radar,
+  FileText,
+  UserCheck,
+  Pin
 } from "lucide-react";
 
 export function FeatureGrid() {
@@ -35,15 +41,22 @@ export function FeatureGrid() {
       case "vision-screen": return <Eye className="w-5 h-5 text-[#00F2FF]" />;
       case "command-center-ui": return <LayoutDashboard className="w-5 h-5 text-cyan-300" />;
       case "task-management": return <CheckSquare className="w-5 h-5 text-amber-400" />;
+      case "cognitive-memory": return <Brain className="w-5 h-5 text-[#00F2FF]" />;
+      case "hardware-safety-gate": return <ShieldAlert className="w-5 h-5 text-violet-400" />;
+      case "osint-hub": return <Radar className="w-5 h-5 text-emerald-400" />;
+      case "ms-word-suite": return <FileText className="w-5 h-5 text-cyan-300" />;
+      case "gmail-executive-profile": return <UserCheck className="w-5 h-5 text-violet-300" />;
+      case "window-zorder": return <Pin className="w-5 h-5 text-emerald-300" />;
       default: return <Sparkles className="w-5 h-5 text-[#00F2FF]" />;
     }
   };
 
   const categories = [
-    { id: "all", label: t("features.cat_all", "All 9 Capabilities") },
-    { id: "core", label: t("features.cat_core", "Voice & AI Engine") },
-    { id: "desktop", label: t("features.cat_desktop", "Desktop & Files") },
+    { id: "all", label: t("features.cat_all", "All 15 Capabilities") },
+    { id: "core", label: t("features.cat_core", "Voice, Memory & Auth") },
+    { id: "desktop", label: t("features.cat_desktop", "OS, Office & Files") },
     { id: "web_mobile", label: t("features.cat_web_mobile", "Browser & Mobile") },
+    { id: "intelligence", label: t("features.cat_intelligence", "OSINT & Intel") },
     { id: "vision_tasks", label: t("features.cat_vision_tasks", "Vision & Tasks") }
   ];
 
@@ -56,7 +69,13 @@ export function FeatureGrid() {
     "desktop-control": { title: "f6_title", desc: "f6_desc", badge: "f6_badge", cmd: "f6_cmd" },
     "vision-screen": { title: "f7_title", desc: "f7_desc", badge: "f7_badge", cmd: "f7_cmd" },
     "command-center-ui": { title: "f8_title", desc: "f8_desc", badge: "f8_badge", cmd: "f8_cmd" },
-    "task-management": { title: "f9_title", desc: "f9_desc", badge: "f9_badge", cmd: "f9_cmd" }
+    "task-management": { title: "f9_title", desc: "f9_desc", badge: "f9_badge", cmd: "f9_cmd" },
+    "cognitive-memory": { title: "f10_title", desc: "f10_desc", badge: "f10_badge", cmd: "f10_cmd" },
+    "hardware-safety-gate": { title: "f11_title", desc: "f11_desc", badge: "f11_badge", cmd: "f11_cmd" },
+    "osint-hub": { title: "f12_title", desc: "f12_desc", badge: "f12_badge", cmd: "f12_cmd" },
+    "ms-word-suite": { title: "f13_title", desc: "f13_desc", badge: "f13_badge", cmd: "f13_cmd" },
+    "gmail-executive-profile": { title: "f14_title", desc: "f14_desc", badge: "f14_badge", cmd: "f14_cmd" },
+    "window-zorder": { title: "f15_title", desc: "f15_desc", badge: "f15_badge", cmd: "f15_cmd" }
   };
 
   const localizedFeatures = FEATURES_DATA.map((f) => {
@@ -89,11 +108,11 @@ export function FeatureGrid() {
           </div>
 
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            {t("features.title", "The 9 Core Agents Matrix")}
+            {t("features.title", "The 15 Core Agents & Capabilities Matrix")}
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            {t("features.subtitle", "Nine specialized neural agents running locally on your hardware to understand intent, perceive your screen, and control PC and mobile seamlessly.")}
+            {t("features.subtitle", "Fifteen specialized neural modules running locally on your hardware to understand intent, remember your exact workflow, secure OS actions, and control PC, Word, OSINT & mobile seamlessly.")}
           </p>
 
           {/* Interactive Category Filter Pills */}
@@ -148,6 +167,18 @@ export function FeatureGrid() {
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
                     {feature.shortDesc}
                   </p>
+
+                  {/* Detailed Technical Highlights */}
+                  {Array.isArray(feature.highlights) && feature.highlights.length > 0 && (
+                    <ul className="space-y-1.5 mb-4">
+                      {feature.highlights.map((hl, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-[11px] sm:text-xs text-slate-300/90 leading-snug">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   {/* Sample Command Box */}
                   <div className="p-3 rounded-xl bg-[#050811] border border-white/5 mb-4">
