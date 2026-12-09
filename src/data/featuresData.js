@@ -102,19 +102,19 @@ await phone.simulateTap({ x: 540, y: 1920 });`
     id: "whatsapp-web",
     number: "05",
     agentCode: "COMM::WHATSAPP_ROUTER",
-    title: "WhatsApp Web Automation",
+    title: "WhatsApp Web 10-Capability Suite",
     category: "web_mobile",
-    badge: "Hands-Free Messaging",
+    badge: "10 Media & Msg Tools",
     accent: "emerald",
-    shortDesc: "Intelligent contact resolution and automated hands-free messaging straight through WhatsApp Web.",
-    description: "Never leave your keyboard or flow state. Simply dictate your message and recipient name; Supervex resolves the closest contact match, opens the chat session, formats text, and dispatches it in seconds.",
+    shortDesc: "Send texts, documents, photos/videos, live webcam snaps, voice notes, polls, stickers, contact cards, live location, and undo deletes via WhatsApp Web.",
+    description: "Never leave your keyboard or flow state. Simply speak in Bengali or English to resolve fuzzy contacts, snap a photo from your webcam, attach documents/audio, create polls, share live locations, or delete the last message — all automatically through WhatsApp Web.",
     highlights: [
-      "Fuzzy contact matching from local or synced address books",
-      "Hands-free message dictation and confirmation preview",
-      "Automated chat navigation and scheduled delivery",
-      "Zero API fees ? runs locally through secure web session"
+      "Send Text, Documents (.pdf/.docx/.txt), Photos, Videos & Audio Voice Notes",
+      "Snap instant Camera Photo (`action='camera'`) and dispatch directly via voice",
+      "Create Interactive Polls, Stickers, Contact Cards & Share Current/Live Location",
+      "Fuzzy contact matching, Open WhatsApp Web & 1-command Delete Last Message"
     ],
-    sampleCommand: "Send WhatsApp to Sarah saying I will be 10 minutes late to the sync.",
+    sampleCommand: "ক্যামেরা দিয়ে ছবি তুলে সারাহকে হোয়াটসঅ্যাপে পাঠাও বা একটা পোল তৈরি করো।",
     toolSnippet: `// WhatsApp Automation Plugin
 const contact = await whatsapp.resolveContact("Sarah");
 await whatsapp.sendMessage({
@@ -158,10 +158,10 @@ await desktopAgent.runScript("npm run dev", { background: true });`
     shortDesc: "Real-time display screen capture analysis (see_screen) and webcam environmental perception (see_camera).",
     description: "Give your AI real eyes. Supervex inspects whatever is on your desktop monitor to diagnose coding bugs, summarize charts, inspect UI layouts, or switch to your webcam to see physical documents and objects in your room.",
     highlights: [
-      "High-speed display frame capture with privacy redaction",
-      "Multi-modal OCR, UI widget recognition, and error log debugging",
-      "Real-time webcam environmental perception (see_camera)",
-      "Strict in-memory processing: zero image logs saved to disk"
+      "High-speed display frame capture (`see_screen`) with privacy redaction",
+      "Document Reader & UI Detector for pixel-accurate button & text parsing",
+      "Real-time webcam environmental perception (`see_camera`) & live Camera Feed",
+      "Strict ephemeral in-RAM processing: zero image logs saved to disk"
     ],
     sampleCommand: "Take a look at this error on my screen and tell me what went wrong.",
     toolSnippet: `// Vision Multi-Modal Engine
@@ -273,17 +273,17 @@ const gate = await riskyActionGate.requestApproval({
     id: "osint-hub",
     number: "12",
     agentCode: "INTEL::OSINT_HUB",
-    title: "OSINT Hub & Intelligence Suite",
+    title: "OSINT Hub & 22-Scanner Intelligence Suite",
     category: "intelligence",
-    badge: "Photo & Identity OSINT",
+    badge: "22 Scanners • GEOINT Map",
     accent: "emerald",
-    shortDesc: "Integrated cyber intelligence workspace for Photo GEOINT, identity & username footprinting, domain/IP & public profile recon.",
-    description: "Launch a dedicated cyber intelligence console that opens cleanly above the main Supervex UI. Perform multi-source username & email reconnaissance, visual Photo OSINT & GEOINT hypothesis ranking, EXIF forensic inspection, and structured dossier exports.",
+    shortDesc: "Dedicated intelligence workspace featuring 22 specialized scanners: Photo Forensics/ELA, GEOINT Map, Identity, Username, Phone, Email & Domain Recon.",
+    description: "Launch an interactive cyber intelligence console opening cleanly above the main UI. Run 22 scanners covering Photo GEOINT & ELA forensics, chrono/device analysis, interactive Leaflet evidence mapping, username/email/phone/Facebook dossiers, and mega-platform enumeration.",
     highlights: [
-      "Multi-platform username, email, phone, and public profile enumeration",
-      "AI-powered Photo OSINT & visual geolocation (GEOINT) workbench",
-      "EXIF metadata forensics & automated next-step OSINT query links",
-      "Clean Z-order popup management opening right above the main window"
+      "22 Specialized Scanners: Photo Forensics/ELA, Chrono, Device & Geo-Hints",
+      "Interactive Leaflet Photo Evidence Map & Top-3 Visual GEOINT Hypotheses",
+      "Multi-Source Identity, Username, Email, Phone, Facebook & Domain/IP Dossier",
+      "Clean Z-order popup console with automated next-step OSINT query links"
     ],
     sampleCommand: "Open OSINT Hub and analyze uploaded photo for geolocation and public footprints.",
     toolSnippet: `// OSINT Hub & Photo GEOINT Dispatch
@@ -359,5 +359,194 @@ geminiLive.setAddressingTitle(profile.addressTitle); // "Zinnah Sir"`
 await focusManager.setWindowTopmost("notepad", { pinned: true });
 // Later: unpin everything cleanly
 await focusManager.unpinAllWindows();`
+  },
+  {
+    id: "coding-agent",
+    number: "16",
+    agentCode: "DEV::CODING_AGENT",
+    title: "Autonomous Coding Agent (7 Dev Skills)",
+    category: "coding_workflows",
+    badge: "Generate • Debug • Test",
+    accent: "cyan",
+    shortDesc: "End-to-end software engineer: generates code, debugs tracebacks, refactors modules, reviews PRs, writes unit tests, and inspects whole repositories.",
+    description: "Delegate complete engineering tasks inside your workspace. Equipped with 7 specialized coding skills, Supervex analyzes project architecture, writes multi-file patches, generates pytest/vitest suites, and executes code inside sandboxed checks.",
+    highlights: [
+      "7 Built-in Skills: Generate, Debug, Refactor, Code Review & Test Generation",
+      "Safe code execution runner (`execute_code`) & multi-file Project Analysis",
+      "Automatic traceback diagnosis from terminal logs or screen vision captures",
+      "Seamless VS Code / IDE integration with workspace-aware diffing"
+    ],
+    sampleCommand: "Analyze the auth module, fix the token expiry bug, and generate unit tests.",
+    toolSnippet: `// Autonomous 7-Skill Coding Agent
+await codingAgent.executePipeline({
+  skills: ["project_analysis", "debug_code", "refactor_code", "test_generation"],
+  verifyWith: "pytest"
+});`
+  },
+  {
+    id: "research-agent",
+    number: "17",
+    agentCode: "INTEL::RESEARCH_AGENT",
+    title: "Deep Research & Summarization Agent",
+    category: "intelligence",
+    badge: "Web Search & Synthesis",
+    accent: "violet",
+    shortDesc: "Autonomous web search, multi-document summarization, symbolic math computation, and semantic vector memory retrieval with cited synthesis.",
+    description: "Conduct rapid deep-dive investigations across live web sources and your persistent ChromaDB/SQLite vector memory. Distills lengthy technical articles into structured executive briefs.",
+    highlights: [
+      "Live web search & multi-source cross-verification (`web_search`)",
+      "Structured PDF/page summarization (`summarize`) & cited briefings",
+      "Precision math & financial calculation engine (`math`)",
+      "Reads/updates long-term semantic memory (`search_memory`, `save_memory`)"
+    ],
+    sampleCommand: "Research the latest WebSocket compression benchmarks and save a concise summary.",
+    toolSnippet: `// Research & Vector Memory Synthesis
+const findings = await researchAgent.deepSearch("WebSocket permessage-deflate latency");
+await researchAgent.saveMemory({ topic: "ws_benchmarks", summary: findings.brief });`
+  },
+  {
+    id: "goal-planner",
+    number: "18",
+    agentCode: "CORE::DAG_PLANNER",
+    title: "Goal & DAG Multi-Step Planner Agent",
+    category: "coding_workflows",
+    badge: "9 Skills + Checkpoints",
+    accent: "cyan",
+    shortDesc: "Decomposes ambitious user goals into validated Dependency Graphs (DAG) with automatic step optimization, live progress tracking, and adaptive replanning.",
+    description: "Powered by 9 planning skills (`goal_analysis`, `task_decomposition`, `dependency_analysis`, `plan_validation`, `replanning`, `checkpoint`), the Planner Agent turns a single voice sentence into a crash-safe multi-step execution pipeline.",
+    highlights: [
+      "Goal analysis & automated DAG task decomposition across multiple agents",
+      "Dependency resolution, plan validation & critical-path optimization",
+      "Durable SQLite checkpoints at every step for crash-resilient resumption",
+      "Automatic dynamic replanning if any tool or API step fails mid-flight"
+    ],
+    sampleCommand: "Plan a complete deployment checklist for my app and execute step by step with checkpoints.",
+    toolSnippet: `// 9-Skill DAG Planner with Checkpoints
+const dag = await plannerAgent.buildPlan("Build & deploy Supervex release");
+await workflowEngine.runWithCheckpoints(dag, { autoReplan: true });`
+  },
+  {
+    id: "workflow-builder",
+    number: "19",
+    agentCode: "AUTO::WORKFLOW_ENGINE",
+    title: "Visual Automation & Workflow Builder",
+    category: "coding_workflows",
+    badge: "No-Code Automation",
+    accent: "emerald",
+    shortDesc: "Dedicated Automation Dashboard with Visual Workflow Builder, Execution Feed, trigger scheduling, and reusable multi-agent macros.",
+    description: "Chain desktop apps, scripts, browser tasks, WhatsApp dispatches, and hardware actions into one-click or voice-triggered visual workflows monitored in real time.",
+    highlights: [
+      "Visual WorkflowBuilder UI for chaining multi-agent step pipelines",
+      "Real-time ExecutionFeed & AutomationStats telemetry inside Command Center",
+      "Reusable parameterized WorkflowCards triggered by voice, UI, or schedule",
+      "Full policy-engine validation and durable SQLite execution logs"
+    ],
+    sampleCommand: "Run my morning developer workflow: open VS Code, start server, and brief today's tasks.",
+    toolSnippet: `// Visual Workflow Builder & Execution Engine
+await workflowEngine.triggerWorkflow("morning_dev_setup", {
+  steps: ["launch_vscode", "run_backend_dev", "read_daily_tasks"]
+});`
+  },
+  {
+    id: "plugin-system",
+    number: "20",
+    agentCode: "SYS::PLUGIN_HUB",
+    title: "Extensible Plugin System & Dashboard",
+    category: "platform",
+    badge: "Hot-Loadable Plugins",
+    accent: "violet",
+    shortDesc: "Modular PluginDashboard hosting hot-loadable capabilities: WhatsApp Web, MS Word, YouTube Ad-Free, AdBlocker, Mobile WS Backend & System Automation.",
+    description: "Discover, inspect, enable, and manage builtin and custom plugins directly from the Command Center. Every plugin exposes declarative capabilities callable cleanly by both Brain and Gemini Live.",
+    highlights: [
+      "Interactive PluginDashboard displaying live health & capability bindings",
+      "Built-in suite: whatsapp_web, word, youtube, adblocker, mobile_app_backend, system_automation",
+      "Manifest-driven capability discovery (`plugin_manager.discover_plugins()`)",
+      "Strict compliance & policy sandboxing per plugin namespace"
+    ],
+    sampleCommand: "Open the Plugins dashboard and show which capabilities are active right now.",
+    toolSnippet: `// Declarative Plugin Capability Invocation
+const pm = new PluginManager();
+await pm.executeCapability("adblocker", "shield.get_stats", {});`
+  },
+  {
+    id: "assistant-suite",
+    number: "21",
+    agentCode: "LIFE::ASSISTANT_SUITE",
+    title: "Executive Assistant Suite & Live Widgets",
+    category: "vision_tasks",
+    badge: "Email • Calendar • Weather",
+    accent: "cyan",
+    shortDesc: "Integrated daily cockpit with Email, Calendar, Notes, Reminder skills, Live Weather Widget, Headlines, and proactive Smart Suggestions.",
+    description: "Manage your workday from a unified executive assistant suite. Draft emails, check calendar schedules, capture quick markdown notes, track weather, and act on context-aware smart suggestions.",
+    highlights: [
+      "Email drafting, Calendar scheduling, Notes & Reminder agent skills",
+      "Right-panel Live Weather Widget, Tasks & Projects progress tracker",
+      "Smart contextual Suggestions API & real-time Headlines surface",
+      "Spoken morning/session briefings tailored to your `<Name> Sir` profile"
+    ],
+    sampleCommand: "What is today's weather in Dhaka, my calendar schedule, and pending projects?",
+    toolSnippet: `// Executive Assistant Suite Dispatch
+const weather = await assistantAgent.runSkill("weather_skill", { location: "Dhaka" });
+const agenda = await assistantAgent.runSkill("calendar_skill", { range: "today" });`
+  },
+  {
+    id: "subagent-manager",
+    number: "22",
+    agentCode: "OPS::SUBAGENT_MONITOR",
+    title: "Sub-Agent Manager & Live Activity Feed",
+    category: "platform",
+    badge: "Real-Time Agent Registry",
+    accent: "emerald",
+    shortDesc: "Inspect every running neural sub-agent, loaded skills, latency metrics, and live event streams through SubAgentManager & AgentDetailsDrawer.",
+    description: "Full observability into your multi-agent operating system. Watch sub-agents initialize skills on demand, inspect step latency, and diagnose tool invocations in real time.",
+    highlights: [
+      "SubAgentManager UI grid with live idle/working state indicators",
+      "AgentActivityFeed streaming skill load times and orchestrator transitions",
+      "AgentDetailsDrawer for inspecting registered capabilities & permissions",
+      "Dynamic event bus telemetry synced over FastAPI REST + WebSockets"
+    ],
+    sampleCommand: "Open Agents monitor and check the latency of DesktopAgent and BrowserAgent.",
+    toolSnippet: `// Live Agent Registry & Activity Telemetry
+const registryStatus = await fetch("/api/v1/agents/status").then(r => r.json());`
+  },
+  {
+    id: "windows-power-skills",
+    number: "23",
+    agentCode: "OS::POWER_USER_SUITE",
+    title: "Windows Power-User Desktop Skills",
+    category: "desktop",
+    badge: "22 Desktop Skills",
+    accent: "violet",
+    shortDesc: "Deep Windows automation covering Virtual Desktops, Clipboard History, Process Control, Registry Skill, IDE & Rich Text Editor Control.",
+    description: "Go far beyond launching apps. Switch Windows Virtual Desktops, manage clipboard contents safely, inspect/terminate background processes, control IDE terminals, and automate mouse/keyboard macros.",
+    highlights: [
+      "Virtual Desktop switching & multi-window snapping (`virtual_desktop_skill`)",
+      "Clipboard preservation & instant Unicode/Bengali paste (`clipboard_skill`)",
+      "Process monitoring (`process_skill`), Registry inspection & System Info",
+      "Precision Mouse, Keyboard, Selection, Rich-Text & IDE Editor skills"
+    ],
+    sampleCommand: "Switch to Virtual Desktop 2, check running Python processes, and focus VS Code.",
+    toolSnippet: `// 22-Skill DesktopAgent Power Suite
+await desktopAgent.runSkill("virtual_desktop_skill", { action: "switch", desktop: 2 });`
+  },
+  {
+    id: "youtube-music-updater",
+    number: "24",
+    agentCode: "MEDIA::MUSIC_AND_UPDATES",
+    title: "YouTube Music Player, Auto-Updater & Alerts",
+    category: "platform",
+    badge: "Ad-Free Music & 1-Click Update",
+    accent: "emerald",
+    shortDesc: "Built-in YouTubeMusicPlayer widget with ad-free playback, 1-Click differential Auto-Updater (UpdateBanner + latest.yml), and Notification Center.",
+    description: "Enjoy seamless background music right inside Supervex AI, stay notified cleanly via the Notification Center Drawer, and receive automatic differential desktop updates via `.blockmap` without losing your data or memory.",
+    highlights: [
+      "Built-in `YouTubeMusicPlayer` floating widget synced with voice media controls",
+      "1-Click `electron-updater` checks GitHub Releases `latest.yml` + `.blockmap` deltas",
+      "`UpdateBanner` download progress & restart-to-install preserving local SQLite/AppData",
+      "Unified `NotificationCenterDrawer` for task alerts, system events & updates"
+    ],
+    sampleCommand: "Play focus music on the built-in player and check if a Supervex update is available.",
+    toolSnippet: `// In-App Music Widget & Differential Auto-Updater
+autoUpdater.checkForUpdatesAndNotify(); // Verifies latest.yml SHA-512 & .blockmap`
   }
 ];

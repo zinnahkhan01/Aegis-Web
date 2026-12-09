@@ -17,48 +17,55 @@ import { MsOfficePage } from "./components/MsOfficePage";
 import { ClientAppPage } from "./components/ClientAppPage";
 import { FileText, ArrowRight, Sparkles, Smartphone } from "lucide-react";
 
+const resolvePageFromLocation = () => {
+  if (typeof window === "undefined") return "home";
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase();
+  if (hash === "#ms-office" || path === "/ms-office" || path.startsWith("/ms-office/")) {
+    return "ms-office";
+  }
+  if (hash === "#client-app" || path === "/client-app" || path.startsWith("/client-app/")) {
+    return "client-app";
+  }
+  return "home";
+};
+
 export function AppContent() {
   const [activeModal, setActiveModal] = useState(null);
-  const [currentPage, setCurrentPage] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const path = window.location.pathname;
-      if (hash === "#ms-office" || path.includes("ms-office")) {
-        return "ms-office";
-      }
-      if (hash === "#client-app" || path.includes("client-app")) {
-        return "client-app";
-      }
-    }
-    return "home";
-  });
+  const [currentPage, setCurrentPage] = useState(() => resolvePageFromLocation());
 
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === "#ms-office") {
-        setCurrentPage("ms-office");
+    const syncRoute = () => {
+      const next = resolvePageFromLocation();
+      setCurrentPage(next);
+      if (next !== "home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (window.location.hash === "#client-app") {
-        setCurrentPage("client-app");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (window.location.hash === "" || window.location.hash === "#") {
-        setCurrentPage("home");
       }
     };
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", syncRoute);
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", syncRoute);
+    };
   }, []);
 
   const navigateTo = (page) => {
     setCurrentPage(page);
-    if (page === "ms-office") {
-      window.location.hash = "#ms-office";
-    } else if (page === "client-app") {
-      window.location.hash = "#client-app";
-    } else {
-      window.location.hash = "";
+    if (typeof window !== "undefined") {
+      const targetPath =
+        page === "ms-office"
+          ? "/ms-office"
+          : page === "client-app"
+          ? "/client-app"
+          : "/";
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ page }, "", targetPath);
+      } else {
+        window.location.hash = page === "home" ? "" : `#${page}`;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleOpenDownload = () => {

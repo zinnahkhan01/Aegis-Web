@@ -22,7 +22,16 @@ import {
   Radar,
   FileText,
   UserCheck,
-  Pin
+  Pin,
+  Code2,
+  BookOpen,
+  GitBranch,
+  Workflow,
+  Puzzle,
+  CalendarClock,
+  Activity,
+  Sliders,
+  Music
 } from "lucide-react";
 
 export function FeatureGrid() {
@@ -47,17 +56,28 @@ export function FeatureGrid() {
       case "ms-word-suite": return <FileText className="w-5 h-5 text-cyan-300" />;
       case "gmail-executive-profile": return <UserCheck className="w-5 h-5 text-violet-300" />;
       case "window-zorder": return <Pin className="w-5 h-5 text-emerald-300" />;
+      case "coding-agent": return <Code2 className="w-5 h-5 text-[#00F2FF]" />;
+      case "research-agent": return <BookOpen className="w-5 h-5 text-violet-400" />;
+      case "goal-planner": return <GitBranch className="w-5 h-5 text-cyan-400" />;
+      case "workflow-builder": return <Workflow className="w-5 h-5 text-emerald-400" />;
+      case "plugin-system": return <Puzzle className="w-5 h-5 text-violet-300" />;
+      case "assistant-suite": return <CalendarClock className="w-5 h-5 text-[#00F2FF]" />;
+      case "subagent-manager": return <Activity className="w-5 h-5 text-emerald-300" />;
+      case "windows-power-skills": return <Sliders className="w-5 h-5 text-violet-400" />;
+      case "youtube-music-updater": return <Music className="w-5 h-5 text-emerald-400" />;
       default: return <Sparkles className="w-5 h-5 text-[#00F2FF]" />;
     }
   };
 
   const categories = [
-    { id: "all", label: t("features.cat_all", "All 15 Capabilities") },
-    { id: "core", label: t("features.cat_core", "Voice, Memory & Auth") },
+    { id: "all", label: t("features.cat_all", "All 24 Capabilities") },
+    { id: "core", label: t("features.cat_core", "Voice, Brain & Auth") },
     { id: "desktop", label: t("features.cat_desktop", "OS, Office & Files") },
-    { id: "web_mobile", label: t("features.cat_web_mobile", "Browser & Mobile") },
-    { id: "intelligence", label: t("features.cat_intelligence", "OSINT & Intel") },
-    { id: "vision_tasks", label: t("features.cat_vision_tasks", "Vision & Tasks") }
+    { id: "coding_workflows", label: t("features.cat_coding_workflows", "Coding & Workflows") },
+    { id: "intelligence", label: t("features.cat_intelligence", "OSINT & Research") },
+    { id: "web_mobile", label: t("features.cat_web_mobile", "Browser, WhatsApp & Mobile") },
+    { id: "vision_tasks", label: t("features.cat_vision_tasks", "Vision & Assistant") },
+    { id: "platform", label: t("features.cat_platform", "Plugins, Music & Updates") }
   ];
 
   const featureKeyMap = {
@@ -75,7 +95,16 @@ export function FeatureGrid() {
     "osint-hub": { title: "f12_title", desc: "f12_desc", badge: "f12_badge", cmd: "f12_cmd" },
     "ms-word-suite": { title: "f13_title", desc: "f13_desc", badge: "f13_badge", cmd: "f13_cmd" },
     "gmail-executive-profile": { title: "f14_title", desc: "f14_desc", badge: "f14_badge", cmd: "f14_cmd" },
-    "window-zorder": { title: "f15_title", desc: "f15_desc", badge: "f15_badge", cmd: "f15_cmd" }
+    "window-zorder": { title: "f15_title", desc: "f15_desc", badge: "f15_badge", cmd: "f15_cmd" },
+    "coding-agent": { title: "f16_title", desc: "f16_desc", badge: "f16_badge", cmd: "f16_cmd" },
+    "research-agent": { title: "f17_title", desc: "f17_desc", badge: "f17_badge", cmd: "f17_cmd" },
+    "goal-planner": { title: "f18_title", desc: "f18_desc", badge: "f18_badge", cmd: "f18_cmd" },
+    "workflow-builder": { title: "f19_title", desc: "f19_desc", badge: "f19_badge", cmd: "f19_cmd" },
+    "plugin-system": { title: "f20_title", desc: "f20_desc", badge: "f20_badge", cmd: "f20_cmd" },
+    "assistant-suite": { title: "f21_title", desc: "f21_desc", badge: "f21_badge", cmd: "f21_cmd" },
+    "subagent-manager": { title: "f22_title", desc: "f22_desc", badge: "f22_badge", cmd: "f22_cmd" },
+    "windows-power-skills": { title: "f23_title", desc: "f23_desc", badge: "f23_badge", cmd: "f23_cmd" },
+    "youtube-music-updater": { title: "f24_title", desc: "f24_desc", badge: "f24_badge", cmd: "f24_cmd" }
   };
 
   const localizedFeatures = FEATURES_DATA.map((f) => {
@@ -108,11 +137,11 @@ export function FeatureGrid() {
           </div>
 
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            {t("features.title", "The 15 Core Agents & Capabilities Matrix")}
+            {t("features.title", "All 24 Agents & Capabilities Matrix")}
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            {t("features.subtitle", "Fifteen specialized neural modules running locally on your hardware to understand intent, remember your exact workflow, secure OS actions, and control PC, Word, OSINT & mobile seamlessly.")}
+            {t("features.subtitle", "Every real module inside Supervex AI — spanning Gemini Live voice, 4-tier cognitive memory, OS hardware safety, 22-scanner OSINT Hub, MS Word automation, coding & workflows, plugins, and the Aegis Neural Link Android client.")}
           </p>
 
           {/* Interactive Category Filter Pills */}

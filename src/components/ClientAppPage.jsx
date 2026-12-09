@@ -11,65 +11,124 @@ import {
   Wifi,
   Zap,
   Lock,
-  MessageSquare,
-  BatteryCharging,
   Radio,
   Terminal,
   Mic,
   CheckCircle2,
   ExternalLink,
   Monitor,
-  Layers
+  Layers,
+  Hand,
+  ArrowUpDown,
+  Keyboard,
+  AppWindow,
+  Camera,
+  Home,
+  Play,
+  Activity
 } from "lucide-react";
+
+const TEST_ACTIONS = [
+  {
+    key: "tap",
+    label: "tap (x, y)",
+    bnLabel: "ট্যাপ করুন",
+    icon: Hand,
+    params: { x: 540, y: 1280 },
+    ackResult: "tapped at (540,1280)"
+  },
+  {
+    key: "swipe",
+    label: "swipe (gesture)",
+    bnLabel: "সোয়াইপ করুন",
+    icon: ArrowUpDown,
+    params: { x1: 540, y1: 1800, x2: 540, y2: 500, duration_ms: 300 },
+    ackResult: "swiped (540,1800) → (540,500)"
+  },
+  {
+    key: "type",
+    label: "type (text)",
+    bnLabel: "টেক্সট লিখুন",
+    icon: Keyboard,
+    params: { text: "আসসালামু আলাইকুম স্যার!" },
+    ackResult: "typed 22 chars"
+  },
+  {
+    key: "launch_app",
+    label: "launch_app",
+    bnLabel: "অ্যাপ খুলুন",
+    icon: AppWindow,
+    params: { package_name: "com.whatsapp" },
+    ackResult: "Launched com.whatsapp"
+  },
+  {
+    key: "unlock_device",
+    label: "unlock_device",
+    bnLabel: "স্ক্রিন ওয়েক/আনলক",
+    icon: Lock,
+    params: { wake_lock: "SCREEN_BRIGHT_WAKE_LOCK", full_screen_intent: true },
+    ackResult: "Screen woken and unlock initiated."
+  },
+  {
+    key: "get_screen",
+    label: "get_screen",
+    bnLabel: "লাইভ স্ক্রিনশট",
+    icon: Camera,
+    params: { api_level: "Android 11+ Accessibility", format: "base64_png" },
+    ackResult: "data:image/png;base64,iVBORw0KGgoAAA...(184 KB)"
+  },
+  {
+    key: "home",
+    label: "home",
+    bnLabel: "হোম স্ক্রিন",
+    icon: Home,
+    params: {},
+    ackResult: "Pressed Android GLOBAL_ACTION_HOME"
+  }
+];
 
 const CLIENT_CAPABILITIES = [
   {
-    icon: Wifi,
-    accent: "emerald",
-    title: "Wireless ADB & WebSocket Tunnel",
-    bnTitle: "ওয়্যারলেস এডিবি ও ওয়েবসকেট ব্রিজ",
-    desc: "Connect your Android handset over Wi-Fi port 5555 or Cloudflare Tunnel without USB cables. Auto-reconnects on LAN.",
-    badge: "ZERO CABLES"
+    icon: Radio,
+    title: "Persistent OkHttp WebSocket Service",
+    bnTitle: "পোর্ট ৮৭৬৫ ও Cloudflare Tunnel ব্রিজ",
+    desc: "Runs as an Android Foreground Service (DATA_SYNC) connecting directly to ws://<PC-IP>:8765 or wss://api.aegis-mobile.space with 20s ping keepalive and 2s→30s exponential auto-reconnect.",
+    badge: "PORT 8765 / WSS"
   },
   {
     icon: Zap,
-    accent: "cyan",
-    title: "Accessibility Gesture Engine",
-    bnTitle: "অ্যাক্সেসিবিলিটি টাচ ও সোয়াইপ ইঞ্জিন",
-    desc: "Perform exact taps, swipes, scrolls, back, home, and UI node inspection across any Android app without root access.",
+    title: "7 Real Remote Dispatcher Actions",
+    bnTitle: "৭টি রিয়েল অ্যাক্সেসিবিলিটি কমান্ড",
+    desc: "CommandDispatcher.kt executes tap, swipe, type, launch_app, unlock_device, get_screen, and home via AccessibilityNodeInfo & GestureDescription without root.",
     badge: "NO ROOT NEEDED"
   },
   {
     icon: Lock,
-    accent: "violet",
-    title: "Secure Keyguard PIN Unlock",
-    bnTitle: "নিরাপদ স্ক্রিন ওয়েক ও পিন আনলক",
-    desc: "Wake the phone display remotely and enter your locally encrypted PIN to run urgent hands-free mobile tasks.",
-    badge: "ENCRYPTED PIN"
+    title: "WakeLock & Secure PIN Vault",
+    bnTitle: "স্ক্রিন ওয়েক ও এনক্রিপ্টেড পিন ভল্ট",
+    desc: "Uses SCREEN_BRIGHT_WAKE_LOCK + high-priority fullScreenIntent alarm channel to wake locked screens while PC stores encrypted device PINs locally.",
+    badge: "ENCRYPTED VAULT"
   },
   {
-    icon: MessageSquare,
-    accent: "emerald",
-    title: "WhatsApp, SMS & Call Bridge",
-    bnTitle: "ভয়েসে হোয়াটসঅ্যাপ ও এসএমএস পাঠানো",
-    desc: "Tell your PC in Bengali or English to send WhatsApp messages, SMS alerts, or launch mobile apps directly.",
-    badge: "VOICE RELAY"
+    icon: Terminal,
+    title: "Live 50-Entry Terminal Console UI",
+    bnTitle: "ইন-অ্যাপ লাইভ টার্মিনাল ও স্ট্যাটাস রিং",
+    desc: "Jetpack Compose dashboard showing live connectionStatus, rotating StatusRing, custom device_id (aegis-<id>), real-time JSON ACK feed, and 1-tap SYS_CFG FAB.",
+    badge: "COMPOSE UI"
   },
   {
-    icon: BatteryCharging,
-    accent: "cyan",
-    title: "Live Device Telemetry Sync",
-    bnTitle: "লাইভ ব্যাটারি ও ডিভাইস হিস্ট্রি সিঙ্ক",
-    desc: "Streams battery percentage, Wi-Fi status, active screen state, and action history directly to Supervex Desktop.",
-    badge: "REAL-TIME TELEMETRY"
+    icon: Camera,
+    title: "Android 11+ Live Screen Grab",
+    bnTitle: "রিমোট স্ক্রিনশট ক্যাপচার (Base64)",
+    desc: "Captures real-time phone display screenshots straight over the Accessibility API (`get_screen`) so Supervex Desktop AI can see & guide taps.",
+    badge: "GET_SCREEN API"
   },
   {
-    icon: Radio,
-    accent: "violet",
-    title: "Low-Power Background Daemon",
-    bnTitle: "হালকা ব্যাকগ্রাউন্ড সার্ভিস",
-    desc: "Runs quietly on Android 10+ (API 29+) with minimal battery footprint and strict local-network/encrypted auth.",
-    badge: "12.7 MB APK"
+    icon: Wifi,
+    title: "Multi-Device Registration & History",
+    bnTitle: "একাধিক ডিভাইস ও কমান্ড হিস্ট্রি",
+    desc: "Supports multiple simultaneous mobile clients mapped by device_id in MobileSocketServer with 10s ACK futures and audit history.",
+    badge: "MULTI-DEVICE"
   }
 ];
 
@@ -77,51 +136,70 @@ const SETUP_STEPS = [
   {
     step: "01",
     title: "APK ডাউনলোড ও ইনস্টল করুন",
-    desc: "উপরের Download APK বাটনে ক্লিক করে অথবা QR কোড স্ক্যান করে ফোনে Supervex-Companion-v1.0.4.apk ডাউনলোড ও ইনস্টল করুন (Unknown Sources অনুমোদন দিন)।"
+    desc: "উপরের Download Client App APK বাটনে চাপ দিয়ে বা QR কোড স্ক্যান করে ফোনে Supervex-Companion-v1.0.4.apk (12.7 MB) ইনস্টল করুন।"
   },
   {
     step: "02",
-    title: "Accessibility Service চালু করুন",
-    desc: "অ্যাপটি ওপেন করে Settings → Accessibility → Installed Services → Aegis / Supervex Client অন করুন, যাতে টাচ, সোয়াইপ ও টাইপিং কাজ করে।"
+    title: "SYS_CFG দিয়ে Accessibility অন করুন",
+    desc: "অ্যাপের ডানপাশের নিচে থাকা SYS_CFG বাটনে ট্যাপ করুন → Installed Services → Aegis / Supervex Client অন করুন যাতে tap, swipe, type ও get_screen কাজ করে।"
   },
   {
     step: "03",
-    title: "Wireless Debugging অন করুন",
-    desc: "ফোনের Developer Options থেকে Wireless Debugging চালু করে ফোনের IP ও Port (যেমন 192.168.1.104:5555) নোট করুন বা USB কেবলে একবার পেয়ার করুন।"
+    title: "Server WebSocket URL দিন",
+    desc: "লোকাল Wi-Fi-তে থাকলে ws://<আপনার-PC-IP>:8765 দিন, অথবা ইন্টারনেট থেকে চালাতে wss://api.aegis-mobile.space (Cloudflare Tunnel) বসিয়ে দিন।"
   },
   {
     step: "04",
-    title: "পিসির সাথে কানেক্ট ও কমান্ড দিন",
-    desc: "পিসিতে Supervex AI চালু রাখুন। অ্যাপের Pair / WebSocket বাটনে পিসির ঠিকানা দিলেই কানেক্ট হবে — এবার ভয়েসেই ফোন নিয়ন্ত্রণ করুন!"
+    title: "Connect চাপুন ও পিসিতে টেস্ট করুন",
+    desc: "Status Ring সবুজ হয়ে 'CONNECTED' দেখালে পিসিতে বলুন 'আমার ফোনে হোয়াটসঅ্যাপ ওপেন করো' — TerminalConsole-এ সাথে সাথে ACK দেখতে পাবেন!"
   }
 ];
 
 const SAMPLE_VOICE_COMMANDS = [
   {
-    id: "cmd-unlock-wa",
-    title: "ফোন আনলক ও হোয়াটসঅ্যাপ মেসেজ",
-    prompt: "আমার ফোন আনলক করে রাহুলকে হোয়াটসঅ্যাপে মেসেজ পাঠাও যে আমি ১০ মিনিটে আসছি।"
+    id: "cmd-wake-wa",
+    title: "ফোন ওয়েক করে WhatsApp খোলা",
+    prompt: "আমার ফোন ওয়েক করে WhatsApp অ্যাপ ওপেন করো।"
   },
   {
-    id: "cmd-app-launch",
-    title: "মোবাইলে যেকোনো অ্যাপ ওপেন",
-    prompt: "Open YouTube Music on my Android phone and swipe down notifications."
-  },
-  {
-    id: "cmd-sms-send",
-    title: "হ্যান্ডস-ফ্রি এসএমএস পাঠানো",
-    prompt: "আমার ফোনের ব্যাটারি কত পার্সেন্ট আছে দেখো এবং আব্বুকে একটা এসএমএস পাঠাও।"
+    id: "cmd-screen-grab",
+    title: "ফোনের লাইভ স্ক্রিনশট দেখা",
+    prompt: "আমার মোবাইলের স্ক্রিন এখন কী দেখাচ্ছে তা স্ক্রিনশট নিয়ে বলো।"
   },
   {
     id: "cmd-scroll-tap",
-    title: "স্ক্রল ও বাটন ক্লিক অটোমেশন",
-    prompt: "Unlock phone, open Chrome, scroll down on the page and take a screenshot."
+    title: "স্ক্রল ও টাইপ অটোমেশন",
+    prompt: "ফোনে নিচের দিকে সোয়াইপ করো এবং সার্চ বক্সে Supervex AI টাইপ করো।"
+  },
+  {
+    id: "cmd-list-devices",
+    title: "কানেক্টেড ডিভাইস তালিকা দেখা",
+    prompt: "পিসির সাথে এখন কোন কোন মোবাইল ক্লায়েন্ট কানেক্টেড আছে দেখাও।"
   }
 ];
 
 export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
   const [copiedSha, setCopiedSha] = useState(false);
   const [copiedCmdId, setCopiedCmdId] = useState(null);
+  const [wsEndpoint, setWsEndpoint] = useState("wss://api.aegis-mobile.space");
+  const [selectedActionKey, setSelectedActionKey] = useState("launch_app");
+  const [terminalLogs, setTerminalLogs] = useState([
+    { time: "22:30:01", action: "register", status: "SUCCESS", detail: "device_id=aegis-7f3a9b12 registered on port 8765" },
+    { time: "22:30:04", action: "unlock_device", status: "SUCCESS", detail: "Screen woken and unlock initiated." }
+  ]);
+  const [lastPacket, setLastPacket] = useState({
+    command: {
+      command_id: "cmd-9a14c2e0",
+      action: "launch_app",
+      parameters: { package_name: "com.whatsapp" }
+    },
+    ack: {
+      command_id: "cmd-9a14c2e0",
+      status: "success",
+      result: "Launched com.whatsapp",
+      device_id: "aegis-7f3a9b12"
+    }
+  });
 
   const apkVersion = DOWNLOADS_DATA.android.version || "v1.0.4";
   const apkSize = DOWNLOADS_DATA.android.size || "12.7 MB";
@@ -146,6 +224,30 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
     }
   };
 
+  const handleSimulateAction = (act) => {
+    setSelectedActionKey(act.key);
+    const cmdId = `cmd-${Math.random().toString(16).slice(2, 10)}`;
+    const now = new Date();
+    const timeStr = now.toTimeString().slice(0, 8);
+    setLastPacket({
+      command: {
+        command_id: cmdId,
+        action: act.key,
+        parameters: act.params
+      },
+      ack: {
+        command_id: cmdId,
+        status: "success",
+        result: act.ackResult,
+        device_id: "aegis-7f3a9b12"
+      }
+    });
+    setTerminalLogs((prev) => [
+      { time: timeStr, action: act.key, status: "SUCCESS", detail: act.ackResult },
+      ...prev.slice(0, 7)
+    ]);
+  };
+
   return (
     <div className="min-h-screen bg-[#050811] text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-white pt-24 pb-20">
       {/* Ambient Cyber Glows */}
@@ -167,7 +269,7 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono font-bold">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>AEGIS / SUPERVEX CLIENT APP • {apkVersion} • {apkSize}</span>
+            <span>AEGIS NEURAL LINK • {apkVersion} • {apkSize}</span>
           </div>
         </div>
 
@@ -178,18 +280,18 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
             <div className="lg:col-span-8 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00F2FF]/10 border border-[#00F2FF]/30 text-[#00F2FF] text-xs font-mono">
                 <Smartphone className="w-3.5 h-3.5" />
-                <span>ANDROID COMPANION • WIRELESS ADB + WEBSOCKET BRIDGE</span>
+                <span>AEGIS NEURAL LINK • PERSISTENT WEBSOCKET PORT 8765 &amp; CLOUDFLARE TUNNEL</span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Supervex{" "}
+                Aegis Neural Link —{" "}
                 <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-[#00F2FF] bg-clip-text text-transparent">
-                  Android Client App
+                  Mobile Controller App
                 </span>
               </h1>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                আপনার অ্যান্ড্রয়েড ফোনকে সরাসরি Supervex Desktop AI-এর সাথে যুক্ত করুন। কোনো Root ছাড়াই ওয়্যারলেস ADB ও সিকিউর WebSocket-এর মাধ্যমে পিসি থেকেই ভয়েস কমান্ডে ফোন আনলক, অ্যাপ ওপেন, হোয়াটসঅ্যাপ/এসএমএস পাঠানো ও স্ক্রিন কন্ট্রোল করুন।
+                আমাদের আসল অ্যান্ড্রয়েড মোবাইল কন্ট্রোলার অ্যাপ (<code className="text-emerald-300">com.zinnah.aegis_client</code>)। OkHttp WebSocket Foreground Service ও Android Accessibility-র মাধ্যমে কোনো Root ছাড়াই পিসি থেকে ফোনে <strong>Tap, Swipe, Type, Launch App, Screen Wake/Unlock, Live Screenshot &amp; Home</strong> পরিচালনা করুন।
               </p>
 
               {/* Direct Verified Download Buttons */}
@@ -218,7 +320,7 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
                   className="px-4 py-3.5 rounded-xl bg-[#050811] hover:bg-white/5 border border-white/10 text-slate-400 hover:text-white text-xs font-mono transition-all inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Direct Web Fallback</span>
+                  <span>Direct Web Mirror</span>
                 </a>
               </div>
 
@@ -229,16 +331,16 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
                   <span className="text-emerald-400 font-bold truncate block">{DOWNLOADS_DATA.android.packageName}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#050811] border border-white/5 space-y-1">
-                  <span className="text-[10px] text-slate-500 uppercase block">Android Support</span>
-                  <span className="text-slate-200 font-bold block">Android 10+ (API 29+)</span>
+                  <span className="text-[10px] text-slate-500 uppercase block">Transport</span>
+                  <span className="text-slate-200 font-bold block">WS :8765 / WSS Tunnel</span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#050811] border border-white/5 space-y-1">
+                  <span className="text-[10px] text-slate-500 uppercase block">Actions</span>
+                  <span className="text-emerald-400 font-bold block">7 Native Commands</span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#050811] border border-white/5 space-y-1">
                   <span className="text-[10px] text-slate-500 uppercase block">Root Status</span>
-                  <span className="text-emerald-400 font-bold block">Zero Root Required</span>
-                </div>
-                <div className="p-3 rounded-xl bg-[#050811] border border-white/5 space-y-1">
-                  <span className="text-[10px] text-slate-500 uppercase block">License</span>
-                  <span className="text-cyan-300 font-bold block">100% Free • Official</span>
+                  <span className="text-cyan-300 font-bold block">Zero Root • Free</span>
                 </div>
               </div>
 
@@ -277,20 +379,167 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
               <div className="w-48 h-48 p-3 bg-white rounded-2xl shadow-[0_0_30px_rgba(16,185,129,0.25)] flex items-center justify-center">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(primaryApkUrl)}`}
-                  alt="Scan QR to Download Supervex Android Client App APK"
+                  alt="Scan QR to Download Aegis Neural Link APK"
                   className="w-full h-full object-contain"
                 />
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Android ফোনের ক্যামেরা দিয়ে এই QR কোড স্ক্যান করলেই সরাসরি অফিসিয়াল GitHub Release থেকে <code className="text-emerald-300">{apkSize}</code> APK ডাউনলোড শুরু হবে।
+                ফোনের ক্যামেরা দিয়ে স্ক্যান করলেই সরাসরি অফিসিয়াল GitHub Release থেকে <code className="text-emerald-300">{apkSize}</code> APK ডাউনলোড হবে।
               </p>
               <button
                 onClick={onOpenAdbGuide}
                 className="w-full px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Terminal className="w-3.5 h-3.5" />
-                <span>Wireless ADB Setup Guide খুলুন</span>
+                <span>Connection &amp; ADB Guide</span>
               </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Interactive AEGIS NEURAL LINK Mobile Controller Tester */}
+        <section className="rounded-3xl bg-[#0a0f1e]/95 border border-[#00F2FF]/30 p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono mb-2">
+                <Activity className="w-3.5 h-3.5 animate-pulse" />
+                <span>INTERACTIVE MOBILE CONTROLLER SIMULATOR</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                আসল AEGIS NEURAL LINK ও ৭টি রিমোট কমান্ড টেস্ট করুন
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                অ্যাপের ভেতরে যে <code className="text-cyan-300">CommandDispatcher.kt</code> চলে, ডানপাশের বাটনে ক্লিক করে তার লাইভ JSON Command ও ACK দেখুন:
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Phone Mockup matching AegisMainScreen.kt */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="w-full max-w-[340px] rounded-[36px] p-4 bg-[#070B14] border-2 border-[#00F2FF]/45 shadow-[0_0_45px_rgba(0,242,255,0.16)] font-mono text-xs space-y-4 relative">
+                {/* Top App Header */}
+                <div className="flex items-center gap-2.5 pt-1">
+                  <div className="w-8 h-8 rounded-full border-2 border-[#00F2FF] bg-[#00F2FF]/10 flex items-center justify-center text-[#00F2FF] font-bold">
+                    A
+                  </div>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-sm font-black tracking-widest text-[#00F2FF]">AEGIS NEURAL LINK</span>
+                </div>
+
+                {/* ServerConfigCard matching Compose card */}
+                <div className="p-3.5 rounded-2xl bg-[#0D1426] border border-[#00F2FF]/35 space-y-2.5">
+                  <div className="text-[10px] text-slate-400 uppercase">WebSocket Server URL</div>
+                  <div className="flex gap-1.5">
+                    <button
+                      onClick={() => setWsEndpoint("wss://api.aegis-mobile.space")}
+                      className={`px-2 py-1 rounded text-[10px] cursor-pointer border ${
+                        wsEndpoint.startsWith("wss://")
+                          ? "bg-[#00F2FF]/20 border-[#00F2FF] text-[#00F2FF]"
+                          : "bg-black/40 border-white/10 text-slate-400"
+                      }`}
+                    >
+                      Cloudflare WSS
+                    </button>
+                    <button
+                      onClick={() => setWsEndpoint("ws://192.168.1.105:8765")}
+                      className={`px-2 py-1 rounded text-[10px] cursor-pointer border ${
+                        wsEndpoint.startsWith("ws://")
+                          ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
+                          : "bg-black/40 border-white/10 text-slate-400"
+                      }`}
+                    >
+                      Local LAN :8765
+                    </button>
+                  </div>
+                  <div className="px-2.5 py-2 rounded-lg bg-[#050811] border border-white/10 text-[11px] text-cyan-200 truncate">
+                    {wsEndpoint}
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>DEVICE_ID: <strong className="text-white">aegis-7f3a9b12</strong></span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">CONNECTED</span>
+                  </div>
+                </div>
+
+                {/* Status Ring */}
+                <div className="flex justify-center py-1">
+                  <div className="w-24 h-24 rounded-full border-4 border-emerald-400/70 bg-emerald-500/10 flex flex-col items-center justify-center shadow-[0_0_24px_rgba(16,185,129,0.28)]">
+                    <span className="text-[11px] font-bold text-emerald-300">ONLINE</span>
+                    <span className="text-[9px] text-slate-400">Ping 20s OK</span>
+                  </div>
+                </div>
+
+                {/* TerminalConsole */}
+                <div className="p-3 rounded-xl bg-[#04070E] border border-white/10 space-y-1.5 max-h-44 overflow-y-auto">
+                  <div className="flex items-center justify-between text-[10px] text-slate-500 border-b border-white/5 pb-1">
+                    <span>TERMINAL_CONSOLE</span>
+                    <span>SYS_CFG READY</span>
+                  </div>
+                  {terminalLogs.map((log, i) => (
+                    <div key={i} className="text-[10px] leading-snug">
+                      <span className="text-slate-500">[{log.time}]</span>{" "}
+                      <span className="text-emerald-400 font-bold">{log.action}</span>{" "}
+                      <span className="text-cyan-300">→ {log.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right 7 Action Test Buttons + Live JSON Command/ACK Inspector */}
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <h3 className="text-sm font-mono font-bold text-slate-300 mb-3 flex items-center gap-2">
+                  <Play className="w-4 h-4 text-[#00F2FF]" />
+                  <span>CommandDispatcher.kt-এর ৭টি অ্যাকশন ক্লিক করে টেস্ট করুন:</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {TEST_ACTIONS.map((act) => {
+                    const Icon = act.icon;
+                    const isSelected = selectedActionKey === act.key;
+                    return (
+                      <button
+                        key={act.key}
+                        onClick={() => handleSimulateAction(act)}
+                        className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                          isSelected
+                            ? "bg-emerald-500/15 border-emerald-400 text-white shadow-[0_0_18px_rgba(16,185,129,0.2)]"
+                            : "bg-[#050811] border-white/10 hover:border-cyan-400/50 text-slate-300"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#00F2FF]">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-xs font-mono font-bold text-white">{act.label}</div>
+                            <div className="text-[11px] text-slate-400">{act.bnLabel}</div>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00F2FF]/15 text-[#00F2FF]">
+                          Run →
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Live JSON Wire Payload + ACK */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] font-mono">
+                <div className="p-4 rounded-2xl bg-[#050811] border border-cyan-500/30 space-y-1.5">
+                  <div className="text-[10px] font-bold text-[#00F2FF] uppercase">PC → Android (WebSocket JSON)</div>
+                  <pre className="text-slate-300 whitespace-pre-wrap break-all">
+                    {JSON.stringify(lastPacket.command, null, 2)}
+                  </pre>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#050811] border border-emerald-500/30 space-y-1.5">
+                  <div className="text-[10px] font-bold text-emerald-400 uppercase">Android → PC (CommandAck JSON)</div>
+                  <pre className="text-emerald-200 whitespace-pre-wrap break-all">
+                    {JSON.stringify(lastPacket.ack, null, 2)}
+                  </pre>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -301,14 +550,14 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00F2FF]/10 border border-[#00F2FF]/30 text-[#00F2FF] text-xs font-mono mb-3">
                 <Layers className="w-3.5 h-3.5" />
-                <span>CLIENT APP CAPABILITIES</span>
+                <span>REAL ANDROID ARCHITECTURE</span>
               </div>
               <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white">
-                ক্লায়েন্ট অ্যাপে যা যা থাকছে
+                ক্লায়েন্ট অ্যাপের ভেতরের আসল ফিচারসমূহ
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-              পিসির Supervex Desktop অ্যাপের সাথে সিঙ্ক হয়ে আপনার অ্যান্ড্রয়েড ফোনের সব কাজ স্বয়ংক্রিয়ভাবে সম্পন্ন করে।
+              পিসির MobileSocketServer (:8765) ও অ্যান্ড্রয়েডের OkHttp Foreground Service একসাথে কাজ করে রিয়েল-টাইমে ফোন কন্ট্রোল করে।
             </p>
           </div>
 

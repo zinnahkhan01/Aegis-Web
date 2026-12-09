@@ -17,8 +17,8 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
   }, []);
 
   const navLinks = [
-    { label: "MS Office", href: "#ms-office", isSpecial: true, pageKey: "ms-office" },
-    { label: t("nav.clientApp", "Client App"), href: "#client-app", isSpecial: true, pageKey: "client-app" },
+    { label: "MS Office", href: "/ms-office", isSpecial: true, pageKey: "ms-office" },
+    { label: t("nav.clientApp", "Client App"), href: "/client-app", isSpecial: true, pageKey: "client-app" },
     { label: t("nav.features", "Features"), href: "#features" },
     { label: t("nav.comingSoon", "Coming Soon"), href: "#coming-soon" },
     { label: t("nav.architecture", "Architecture"), href: "#architecture" },
@@ -31,17 +31,21 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
   const handleLinkClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    if (href === "#ms-office") {
+    if (href === "#ms-office" || href === "/ms-office") {
       if (onOpenMsOffice) {
         onOpenMsOffice();
+      } else if (window.history?.pushState) {
+        window.history.pushState({}, "", "/ms-office");
       } else {
         window.location.hash = "#ms-office";
       }
       return;
     }
-    if (href === "#client-app") {
+    if (href === "#client-app" || href === "/client-app") {
       if (onOpenClientApp) {
         onOpenClientApp();
+      } else if (window.history?.pushState) {
+        window.history.pushState({}, "", "/client-app");
       } else {
         window.location.hash = "#client-app";
       }
