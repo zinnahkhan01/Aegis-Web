@@ -1,20 +1,20 @@
 export const DOWNLOADS_DATA = {
   windows: {
     title: "Windows Desktop Application",
-    version: "v1.0.5",
+    version: "v1.0.6",
     architecture: "x64 (64-bit Native)",
-    size: "432.9 MB",
+    size: "433.0 MB",
     osSupport: "Windows 10 / Windows 11 (Build 19041+)",
-    sha256: "d7353a8e256974345ff278f725b0ed436ff2ecb58661a93a34b7ebbc4130895f",
-    installerUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Supervex-AI-Setup-v1.0.5-x64.exe",
-    portableUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.5/Supervex-AI-Portable-v1.0.5-x64.zip",
+    sha256: "f7c3180d81b619adf0ac1a7f9dd7413e0c9811ad932dce666eb7204d0c60d453",
+    installerUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.6/Supervex-AI-Setup-v1.0.6-x64.exe",
+    portableUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.6/Supervex-AI-Portable-v1.0.6-x64.zip",
     releaseDate: "December 2026",
     features: [
-      "Advanced OS & Hardware Control: Pure ctypes Volume/Brightness, Wi-Fi, Bluetooth & 10s Yes/No Safety Gate",
-      "Cognitive Total-System Memory & Crash Recovery: Resumes exact session, drafts, UI tab & unfinished tasks after power loss",
-      "Gemini Live First-Connect & Hardware AEC Echo Shield: Instant zero-overlap startup with 600ms acoustic decay gate",
-      "On-Demand Window Pin-on-Top & OSINT Hub Z-Order: Open OSINT Hub cleanly above main UI and pin any app via voice",
-      "MS Word Complete Ribbon Automation, Playwright Stealth Browser & Wireless Android Companion Bridge"
+      "Main-UI OSINT Execution & Reporting: Run Username, Email, Phone, Domain, IP, Facebook & Photo OSINT directly from Home, Chat, or Voice",
+      "Interactive OSINT Report Card & Exports: Spoken Bengali executive summary + 1-click HTML, PDF, JSON, KML & OSINT Hub deep-link",
+      "Gemini Live & Legacy Voice OSINT Sync: Real-time `osint_investigate` tool calling with automatic Main-UI visual report delivery",
+      "Advanced OS & Hardware Control + 10s Safety Gate: Pure ctypes Volume/Brightness, Wi-Fi/Bluetooth & Power Confirmation",
+      "Cognitive Total-System Memory, Crash Recovery, MS Word Ribbon Automation & Wireless Android Companion Bridge"
     ]
   },
   android: {
@@ -68,9 +68,21 @@ export const DOWNLOADS_DATA = {
   },
   releaseNotes: [
     {
+      version: "v1.0.6",
+      date: "December 27, 2026",
+      tag: "Latest Stable Release",
+      items: [
+        "Main-UI OSINT Execution & Reporting: Trigger full Username, Email, Phone, Domain, IP, Facebook & Photo OSINT investigations directly from Home, Chat, or Voice (`/osint` or natural Bengali/English commands) without switching windows.",
+        "Direct Photo OSINT Attachment (`📎`) in Home & Chat: Upload any photo directly from the command bar via `/api/v1/chat/osint-photo` (20 MB limit, EXIF/Device/Geolocation/Forensics) and receive a structured Report Card with KML map export.",
+        "Gemini Live & Legacy Voice OSINT Integration: Added `osint_investigate` realtime tool calling and live WebSocket progress/report sync (`osint.main_ui_progress`, `osint.report_ready`) delivering both spoken Bengali executive briefings and visual Report Cards.",
+        "Interactive `OSINTReportCard` & Blob-Safe Exports: View risk score, severity, findings, warnings, entity graph stats, and download HTML, PDF, JSON, and KML dossiers cleanly inside Electron or jump directly to OSINT Hub.",
+        "Frozen-Mode & Program Files Hardening: Centralized `core/osint/storage/paths.py` so OSINT media vault, custom site rules, and caches write safely to `%APPDATA%\\Aegis-AI` under read-only installs."
+      ]
+    },
+    {
       version: "v1.0.5",
       date: "December 4, 2026",
-      tag: "Latest Stable Release",
+      tag: "Previous Release",
       items: [
         "Advanced OS & Hardware Control + 10s Yes/No Safety Gate: Thread-safe pure ctypes CoreAudio volume control (resolving COM RPC_E_CHANGED_MODE), WMI + Dxva2 display brightness, Wi-Fi/Bluetooth toggles, and privilege-enabled Lock/Shutdown/Restart/Sleep/Hibernate with a mandatory 2-stage Yes/No permission gate & 10-second countdown.",
         "Cognitive Total-System Memory & Crash-Resilient Continuity: Write-ahead SQLite turn journal, multi-step workflow persistence, spatial active-app observer, and automatic restoration of exact conversation, active tab, draft input, and interrupted tasks after sudden laptop shutdown.",

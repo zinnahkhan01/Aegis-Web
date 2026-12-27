@@ -604,7 +604,7 @@ export function ClientAppPage({ onBack, onOpenAdbGuide, onOpenDownload }) {
               className="px-4 py-2.5 rounded-xl bg-[#00F2FF]/15 hover:bg-[#00F2FF]/25 border border-[#00F2FF]/40 text-[#00F2FF] text-xs font-mono font-bold transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Monitor className="w-4 h-4" />
-              <span>Supervex PC v1.0.5 ডাউনলোড করুন</span>
+              <span>Supervex PC v1.0.6 ডাউনলোড করুন</span>
             </button>
           </div>
 

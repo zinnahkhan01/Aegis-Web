@@ -90,7 +90,7 @@ export function Hero({ onOpenDownload, onOpenClientApp, onOpenReleaseNotes, onOp
               <Download className="w-4 h-4 text-slate-950 transition-transform group-hover:-translate-y-0.5" />
               <div className="text-left">
                 <span className="block leading-none">{t("hero.downloadWindows", "Download for Windows (.exe)")}</span>
-                <span className="text-[10px] font-mono opacity-80 leading-none">{t("hero.downloadWindowsSub", "v1.0.5 • 64-bit Official Release")}</span>
+                <span className="text-[10px] font-mono opacity-80 leading-none">{t("hero.downloadWindowsSub", "v1.0.6 • 64-bit Official Release")}</span>
               </div>
             </a>
 
