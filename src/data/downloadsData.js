@@ -5,7 +5,7 @@ export const DOWNLOADS_DATA = {
     architecture: "x64 (64-bit Native)",
     size: "433.0 MB",
     osSupport: "Windows 10 / Windows 11 (Build 19041+)",
-    sha256: "f7c3180d81b619adf0ac1a7f9dd7413e0c9811ad932dce666eb7204d0c60d453",
+    sha256: "698d9ab3608595e14c7da0c80d2d4aeb458d69f929f598b6c9af04e91a664c10",
     installerUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.6/Supervex-AI-Setup-v1.0.6-x64.exe",
     portableUrl: "https://github.com/zinnahkhan01/Aegis-Web/releases/download/v1.0.6/Supervex-AI-Portable-v1.0.6-x64.zip",
     releaseDate: "December 2026",
