@@ -75,8 +75,8 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
         ? "bg-[#050811]/85 backdrop-blur-xl border-b border-white/10 shadow-glass-card py-3.5" 
         : "bg-transparent py-5"
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3">
           
           {/* Logo & Status Badge */}
           <a 
@@ -86,38 +86,38 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
               if (onGoHome) onGoHome(); 
               else window.location.hash = ""; 
             }} 
-            className="flex items-center gap-3 group shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 group shrink-0 cursor-pointer"
           >
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#00F2FF]/20 via-[#7C3AED]/20 to-transparent border border-[#00F2FF]/40 shadow-glow-cyan/50 group-hover:border-[#00F2FF] transition-all duration-300">
-              <img src="/icon.png" alt="Supervex AI" className="w-7 h-7 object-cover rounded-lg transition-transform duration-300 group-hover:scale-110" />
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#00F2FF]/20 via-[#7C3AED]/20 to-transparent border border-[#00F2FF]/40 shadow-glow-cyan/50 group-hover:border-[#00F2FF] transition-all duration-300 shrink-0">
+              <img src="/icon.png" alt="Supervex AI" className="w-6 h-6 object-cover rounded-lg transition-transform duration-300 group-hover:scale-110" />
               <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping" />
               <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full" />
             </div>
             
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="font-display font-extrabold text-xl tracking-wider bg-gradient-to-r from-white via-slate-100 to-[#00F2FF] bg-clip-text text-transparent">
+                <span className="font-display font-extrabold text-lg xl:text-xl tracking-wider bg-gradient-to-r from-white via-slate-100 to-[#00F2FF] bg-clip-text text-transparent whitespace-nowrap">
                   SUPERVEX<span className="text-[#00F2FF]">::</span>AI
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   {t("nav.version", "v1.0.6 ONLINE")}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 font-mono tracking-tight hidden sm:block">
+              <span className="text-[10px] text-slate-400 font-mono tracking-tight hidden 2xl:block whitespace-nowrap">
                 {t("nav.tagline", "AUTONOMOUS DESKTOP INTELLIGENCE")}
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0a0f1d]/60 border border-white/5 backdrop-blur-md">
+          <nav className="hidden lg:flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-[#0a0f1d]/60 border border-white/5 backdrop-blur-md min-w-0">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
+                className={`px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-xs font-medium rounded-full transition-all duration-200 whitespace-nowrap ${
                   link.isSpecial && activePage === link.pageKey
                     ? "bg-[#00F2FF]/20 text-[#00F2FF] font-bold border border-[#00F2FF]/40 shadow-glow-cyan/30"
                     : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -129,39 +129,7 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
           </nav>
 
           {/* Header Action Buttons (Language Switcher + GitHub + Download) */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            {/* MS Office Direct Nav Button */}
-            <button
-              onClick={() => {
-                if (onOpenMsOffice) onOpenMsOffice();
-                else window.location.hash = "#ms-office";
-              }}
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-medium transition-all cursor-pointer ${
-                activePage === "ms-office"
-                  ? "bg-[#00F2FF]/20 border-[#00F2FF] text-[#00F2FF] shadow-glow-cyan/40"
-                  : "bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white"
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 text-[#00F2FF]" />
-              <span>MS Office গাইড</span>
-            </button>
-
-            {/* Client App Direct Nav Button */}
-            <button
-              onClick={() => {
-                if (onOpenClientApp) onOpenClientApp();
-                else window.location.hash = "#client-app";
-              }}
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-medium transition-all cursor-pointer ${
-                activePage === "client-app"
-                  ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                  : "bg-white/5 hover:bg-white/10 border-emerald-500/30 text-emerald-300 hover:text-white"
-              }`}
-            >
-              <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{t("nav.clientApp", "Client App")}</span>
-            </button>
-
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             {/* 23-Language Selector Dropdown */}
             <LanguageSwitcher />
             <a
@@ -180,15 +148,15 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
             <a
               href="#downloads"
               onClick={(e) => handleLinkClick(e, "#downloads")}
-              className="relative group overflow-hidden px-4 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-950 bg-gradient-to-r from-[#00F2FF] to-cyan-300 hover:from-cyan-300 hover:to-[#00F2FF] shadow-glow-cyan transition-all duration-300 flex items-center gap-2 shrink-0"
+              className="relative group overflow-hidden px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-950 bg-gradient-to-r from-[#00F2FF] to-cyan-300 hover:from-cyan-300 hover:to-[#00F2FF] shadow-glow-cyan transition-all duration-300 flex items-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 text-slate-950 transition-transform group-hover:-translate-y-0.5" />
               <span>{t("nav.downloadBtn", "Download Hub")}</span>
             </a>
           </div>
 
-          {/* Mobile Actions (Language Switcher + Hamburger) */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile & Tablet Actions (Language Switcher + Hamburger) */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <LanguageSwitcher />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -201,9 +169,9 @@ export function Navbar({ onOpenDownload, onOpenMsOffice, onOpenClientApp, onGoHo
         </div>
       </div>
 
-      {/* Mobile Glass Sheet Menu */}
+      {/* Mobile & Tablet Glass Sheet Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-4 pt-3 pb-6 bg-[#050811]/95 backdrop-blur-2xl border-b border-white/10 mt-2 space-y-2 animate-fadeIn">
+        <div className="lg:hidden px-4 pt-3 pb-6 bg-[#050811]/95 backdrop-blur-2xl border-b border-white/10 mt-2 space-y-2 animate-fadeIn">
           <div className="flex items-center justify-between pb-3 border-b border-white/5 px-2">
             <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
